@@ -135,3 +135,15 @@ uv run ruff check . đều pass sạch.
 Trạng thái: ĐÃ GIẢI QUYẾT. Không cần sửa pyproject.toml.
 
 Người ghi: Tri (role B), 11/11/2026
+
+## 2026-11-30 — imgaug không tương thích numpy 2.x
+
+`imgaug` (dùng cho RandAugment trong PARSeq's data/augment.py) gọi
+`np.sctypes`, hàm đã bị xóa khỏi NumPy từ bản 2.0. imgaug không còn được
+maintain (từ ~2020) nên sẽ không bao giờ tự sửa.
+
+Giải pháp: ghim numpy>=1.26,<2 trong pyproject.toml. Ảnh hưởng: torch,
+opencv-python-headless được uv tự động chọn lại bản tương thích với
+numpy 1.26, đã verify cv2/torch/imgaug import sạch sau khi sync lại.
+
+Người ghi: Tri (role B), 30/11/2026

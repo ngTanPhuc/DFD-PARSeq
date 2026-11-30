@@ -62,4 +62,5 @@ graphify-out/*
 *.local.md
 
 ## --- Third-party libraries ---
-third_party/parseq/*.egg-info/
+third_party/parseq/*.egg-info/data/lmdb_parseq/
+results/metrics/*_partial_local.json
