@@ -91,7 +91,7 @@ def main() -> None:
         model.hparams.max_label_length,
         min_image_dim=0,
         remove_whitespace=True,
-        normalize_unicode=True,
+        normalize_unicode=False,
         transform=transform,
     )
     print(f"Loaded {len(dataset)} samples from {split_dir}")

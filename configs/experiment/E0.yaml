@@ -6,6 +6,7 @@ defaults:
 
 data:
   root_dir: data/lmdb_parseq
+  normalize_unicode: false
 
 model:
   img_size: [32, 128]
