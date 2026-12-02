@@ -24,23 +24,30 @@
 - Kaggle's log viewer can show a stale/cached view while a Commit is actually still progressing — refresh the page before concluding a run is stuck.
 - Downloaded `.ckpt` files appear as `.zip` in the browser (PyTorch's checkpoint format is itself a zip container) — do **not** `unzip` them; just rename the extension back to `.ckpt`.
 
-## E0 results — seed 42 (validation split)
-Checkpoint: Kaggle GPU T4, 20 epochs, batch_size=192, ~38 min wall-clock.
+## E0 results — validation split (seeds 42, 43, 44)
 
-| Metric | Value |
-|---|---|
-| word_accuracy | 0.1210 (869/7184) |
-| DER | 0.0 |
-| UDER | 0.0 |
-| 1-NED | 0.3009 |
-| modifier_accuracy | 1.0 |
-| tone_accuracy | 1.0 |
+Training: Kaggle GPU T4, 20 epochs, batch_size=192, ~38-41 min per seed.
 
-Full record: `results/metrics/E0_seed42_validation_last.json`.
+| Metric | Mean | Std |
+|---|---|---|
+| Word accuracy | 9.87% | ±3.36% |
+| DER | 0.0% | ±0.0% |
+| UDER | 0.0% | ±0.0% |
+| 1-NED | 26.70% | ±5.08% |
+| Modifier accuracy | 100% | ±0% |
+| Tone accuracy | 100% | ±0% |
 
-Note: low word accuracy is expected for a from-scratch baseline (no pretrained backbone) after only 20 epochs on ~25.7k training crops with a 228-char Vietnamese charset — this is the E0 baseline number, not a final result. DER=0 here because the model's errors are all-or-nothing at the word level (no case yet of a correct base letter with wrong diacritic).
+Per-seed word accuracy: seed42=12.10%, seed43=6.01%, seed44=11.51%.
+
+Note: high variance across seeds is expected — this is a from-scratch baseline (no
+pretrained backbone), only 20 epochs, ~25.7k training crops, 228-char Vietnamese
+charset. DER/UDER are 0 because errors are all-or-nothing at the word level in this
+baseline (PARSeq E0 has no factorized diacritic decoding yet) — whenever the base
+letters are recognized correctly, the diacritics are too.
+
+Full per-seed records: `results/metrics/E0_seed{42,43,44}_validation*.json`.
+Aggregate: `results/metrics/E0_aggregate_validation.json`.
+
 
 ## Next steps
-- Run seeds 43, 44 on Kaggle (same pipeline, same configs, only seed changes) to complete E0's 3-seed requirement.
-- Aggregate seed 42/43/44 into mean ± std (and paired bootstrap per README's evaluation protocol).
 - Start E0b, E1, E6 (none started yet).
