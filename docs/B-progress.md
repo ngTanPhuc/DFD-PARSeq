@@ -24,29 +24,48 @@
 - Kaggle's log viewer can show a stale/cached view while a Commit is actually still progressing — refresh the page before concluding a run is stuck.
 - Downloaded `.ckpt` files appear as `.zip` in the browser (PyTorch's checkpoint format is itself a zip container) — do **not** `unzip` them; just rename the extension back to `.ckpt`.
 
-## E0 results — validation split (seeds 42, 43, 44)
+## Critical bug found and fixed (2026-12-03)
 
-Training: Kaggle GPU T4, 20 epochs, batch_size=192, ~38-41 min per seed.
+`data.normalize_unicode` defaulted to `true` in PARSeq's `configs/main.yaml`, which runs
+`unicodedata.normalize('NFKD', label).encode('ascii', 'ignore').decode()` on every label —
+this **strips all Vietnamese diacritics** before the label is used for training AND for
+ground-truth comparison during evaluation. The initial E0 run (seeds 42/43/44, see git
+history) was trained and evaluated entirely on diacritic-stripped labels, which is why
+DER/UDER were exactly 0.0 and modifier/tone accuracy were exactly 1.0 for every seed —
+there were no diacritics left to get wrong on either side of the comparison.
+
+Fix: added `normalize_unicode: false` to `configs/experiment/E0.yaml`'s `data:` block, and
+changed the same flag in `scripts/evaluate_checkpoint.py`. Re-ran all 3 seeds after the fix.
+Confirmed working: sample counts in the data loader changed slightly (25713→25722 train,
+7184→7191 validation) since fewer labels now get entirely emptied out by the stripping step,
+and error_categories are no longer uniformly zero.
+
+## E0 results — validation split (seeds 42, 43, 44), post-fix
+
+Training: Kaggle GPU T4, 20 epochs, batch_size=192, ~38-42 min per seed.
 
 | Metric | Mean | Std |
 |---|---|---|
-| Word accuracy | 9.87% | ±3.36% |
-| DER | 0.0% | ±0.0% |
-| UDER | 0.0% | ±0.0% |
-| 1-NED | 26.70% | ±5.08% |
-| Modifier accuracy | 100% | ±0% |
-| Tone accuracy | 100% | ±0% |
+| Word accuracy | 3.99% | ±3.63% |
+| DER | 13.02% | ±7.03% |
+| UDER | 0.79% | ±0.71% |
+| 1-NED | 14.04% | ±6.33% |
+| Modifier accuracy | 95.73% | ±3.73% |
+| Tone accuracy | 88.07% | ±6.23% |
 
-Per-seed word accuracy: seed42=12.10%, seed43=6.01%, seed44=11.51%.
+Per-seed base_accuracy: seed42=8.93%, seed43=5.13%, seed44=0.28%. Seed 44's training run
+converged much worse than the other two (confirmed via Kaggle log: completed cleanly, 20
+epochs, exit code 0, no NaN/crash — this is genuine training instability for that seed, not
+a pipeline bug). This is reported as-is; it is not excluded, and the high std reflects a
+real finding about this baseline's training stability with only 20 epochs from scratch.
 
-Note: high variance across seeds is expected — this is a from-scratch baseline (no
-pretrained backbone), only 20 epochs, ~25.7k training crops, 228-char Vietnamese
-charset. DER/UDER are 0 because errors are all-or-nothing at the word level in this
-baseline (PARSeq E0 has no factorized diacritic decoding yet) — whenever the base
-letters are recognized correctly, the diacritics are too.
+Full per-seed records: `results/metrics/E0_seed{42,43,44}_validation_fixed.json`.
+Aggregate: `results/metrics/E0_aggregate_validation_fixed.json`.
 
-Full per-seed records: `results/metrics/E0_seed{42,43,44}_validation*.json`.
-Aggregate: `results/metrics/E0_aggregate_validation.json`.
+Superseded (invalid, kept only for the record of the bug): the original
+`E0_seed{42,43,44}_validation*.json` and `E0_aggregate_validation.json` files have been
+removed from the repo; see git history (commit fixing `normalize_unicode`) for their values
+and the finding above for why they are invalid.
 
 
 ## Next steps
