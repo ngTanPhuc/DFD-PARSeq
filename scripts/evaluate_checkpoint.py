@@ -81,6 +81,11 @@ def main() -> None:
     parser.add_argument("--out", required=True, help="Where to write the metrics JSON")
     args = parser.parse_args()
 
+    if args.experiment == "E0b":
+        from dfstr.data.nfd_patch import apply
+
+        apply()
+
     model = load_from_checkpoint(args.checkpoint)
     transform = SceneTextDataModule.get_transform(model.hparams.img_size)
 
@@ -91,7 +96,7 @@ def main() -> None:
         model.hparams.max_label_length,
         min_image_dim=0,
         remove_whitespace=True,
-        normalize_unicode=False,
+        normalize_unicode=args.experiment == "E0b",
         transform=transform,
     )
     print(f"Loaded {len(dataset)} samples from {split_dir}")
