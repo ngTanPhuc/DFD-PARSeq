@@ -34,10 +34,6 @@ def main():
     # train.py does `from strhub...`, which only resolves if PARSEQ_DIR is on sys.path
     # (normally true when running `python third_party/parseq/train.py` directly).
     sys.path.insert(0, str(PARSEQ_DIR))
-    if any(arg == "+experiment=E0b" or arg == "experiment=E0b" for arg in hydra_args):
-        from dfstr.data.nfd_patch import apply
-
-        apply()
     sys.argv = ["train.py", *hydra_args]
     runpy.run_path(str(PARSEQ_TRAIN), run_name="__main__")
 

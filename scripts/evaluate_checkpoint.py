@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import unicodedata
 import subprocess
 import sys
 from pathlib import Path
@@ -102,6 +103,9 @@ def main() -> None:
     print(f"Loaded {len(dataset)} samples from {split_dir}")
 
     predictions, references = run_inference(model, dataset, args.device, args.batch_size)
+    if args.experiment == "E0b":
+        predictions = [unicodedata.normalize("NFC", p) for p in predictions]
+        references = [unicodedata.normalize("NFC", r) for r in references]
     metrics = evaluate(predictions, references)
 
     record = {
