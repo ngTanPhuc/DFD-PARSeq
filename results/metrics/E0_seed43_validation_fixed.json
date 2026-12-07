@@ -1,0 +1,30 @@
+{
+  "experiment": "E0",
+  "seed": 43,
+  "split": "validation",
+  "checkpoint": "outputs/parseq_kaggle_seed43_fixed/last.ckpt",
+  "commit_hash": "435683e1394c450a8e0afee6ed0f090a96aaaf80",
+  "torch_version": "2.15.0+cu132",
+  "device": "cpu",
+  "metrics": {
+    "words": 7191,
+    "base_correct_words": 369,
+    "exact_words": 301,
+    "diacritic_errors": 67,
+    "base_accuracy": 0.05131414267834793,
+    "der": 0.18157181571815717,
+    "uder": 0.009317202058128216,
+    "word_accuracy": 0.04185787790293422,
+    "one_minus_ned": 0.1500503283693798,
+    "modifier_accuracy": 0.940379403794038,
+    "tone_accuracy": 0.8292682926829268,
+    "error_categories": {
+      "tone_missing": 13,
+      "tone_wrong": 16,
+      "tone_added": 16,
+      "modifier_wrong": 4,
+      "d_stroke": 0,
+      "combined": 18
+    }
+  }
+}

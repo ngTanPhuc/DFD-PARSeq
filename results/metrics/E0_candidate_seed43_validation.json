@@ -1,0 +1,30 @@
+{
+  "experiment": "E0",
+  "seed": 43,
+  "split": "validation",
+  "checkpoint": "outputs/parseq_candidate/epoch=4-step=586-val_accuracy=0.3198-val_NED=8.2064.ckpt",
+  "commit_hash": "21dfc23c00f07bc696a280829d9f07c909bda976",
+  "torch_version": "2.15.0+cu132",
+  "device": "cpu",
+  "metrics": {
+    "words": 7191,
+    "base_correct_words": 32,
+    "exact_words": 23,
+    "diacritic_errors": 9,
+    "base_accuracy": 0.004450006953135864,
+    "der": 0.28125,
+    "uder": 0.0012515644555694619,
+    "word_accuracy": 0.0031984424975664023,
+    "one_minus_ned": 0.08206424897272009,
+    "modifier_accuracy": 0.96875,
+    "tone_accuracy": 0.71875,
+    "error_categories": {
+      "tone_missing": 0,
+      "tone_wrong": 0,
+      "tone_added": 8,
+      "modifier_wrong": 0,
+      "d_stroke": 0,
+      "combined": 1
+    }
+  }
+}

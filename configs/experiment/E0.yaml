@@ -1,0 +1,13 @@
+# @package _global_
+defaults:
+  - override /model: parseq
+  - override /charset: vietnamese_228
+  - override /dataset: vintext
+
+data:
+  root_dir: data/lmdb_parseq
+  normalize_unicode: false
+
+model:
+  img_size: [32, 128]
+  max_label_length: 25
