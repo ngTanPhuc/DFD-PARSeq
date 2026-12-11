@@ -1,0 +1,168 @@
+{
+  "parameters": {
+    "experiment": "E6_E0_pretrained",
+    "head": "single",
+    "factorized_context": false,
+    "split_sequence": false,
+    "model_charset_size": 228,
+    "model_max_label_length": 25,
+    "source_run_dir": "/kaggle/input",
+    "source_experiment": "E0_pretrained",
+    "syllable_mask_alphas": null,
+    "mask_top_k": 4,
+    "dictionary_betas": [
+      "0",
+      "1",
+      "2",
+      "4",
+      "8",
+      "hard"
+    ],
+    "dictionary_min_count": 1,
+    "img_size": [
+      32,
+      128
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "pretrained_init": "parseq",
+    "max_epochs": 20,
+    "batch_size": 192,
+    "accumulate_grad_batches": 1,
+    "lambda_modifier": 1.0,
+    "lambda_tone": 1.0,
+    "max_label_length": 25,
+    "augment": true,
+    "num_workers": 4,
+    "resume_ckpt": null,
+    "smoke_test": false
+  },
+  "hparams": {
+    "img_size": [
+      32,
+      128
+    ],
+    "max_label_length": 25,
+    "charset_train": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{}~°ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝàáâãèéêìíòóôõùúýĂăĐđĨĩŨũƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỵỶỷỸỹ",
+    "charset_test": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{}~°ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝàáâãèéêìíòóôõùúýĂăĐđĨĩŨũƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỵỶỷỸỹ",
+    "batch_size": 192,
+    "weight_decay": 0.0,
+    "warmup_pct": 0.075,
+    "patch_size": [
+      4,
+      8
+    ],
+    "embed_dim": 384,
+    "enc_num_heads": 6,
+    "enc_mlp_ratio": 4,
+    "enc_depth": 12,
+    "dec_num_heads": 12,
+    "dec_mlp_ratio": 4,
+    "dec_depth": 1,
+    "lr": 0.0007,
+    "perm_num": 6,
+    "perm_forward": true,
+    "perm_mirrored": true,
+    "dropout": 0.1,
+    "decode_ar": true,
+    "refine_iters": 1
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "pytorch_lightning": "2.6.6",
+    "timm": "1.0.30",
+    "numpy": "2.1.3",
+    "parseq_commit": "1902db043c029a7e03a3818c616c06600af574be",
+    "gpu": "Tesla T4",
+    "gpu_count": 2
+  },
+  "embedded_source_commit": "6d5e7a9",
+  "train_samples": 25722,
+  "validation_samples": 7191,
+  "runs": [],
+  "source": {
+    "experiment": "E0_pretrained",
+    "checkpoints": {
+      "42": "/kaggle/input/notebooks/buinhatqui/e0-pretrained-kaggle/outputs/E0_pretrained_seed42/checkpoints/epoch=16-step=2278-val_accuracy=83.7158-val_NED=90.8564.ckpt",
+      "43": "/kaggle/input/notebooks/buinhatqui/e0-pretrained-kaggle/outputs/E0_pretrained_seed43/checkpoints/epoch=15-step=2144-val_accuracy=83.7853-val_NED=90.9792.ckpt",
+      "44": "/kaggle/input/notebooks/buinhatqui/e0-pretrained-kaggle/outputs/E0_pretrained_seed44/checkpoints/epoch=19-step=2680-val_accuracy=83.8687-val_NED=90.9606.ckpt"
+    },
+    "stored_metrics": {
+      "42": {
+        "words": 7191,
+        "base_correct_words": 6422,
+        "exact_words": 6021,
+        "diacritic_errors": 358,
+        "base_accuracy": 0.8930607704074538,
+        "der": 0.05574587355963874,
+        "uder": 0.04978445278820748,
+        "word_accuracy": 0.83729662077597,
+        "one_minus_ned": 0.9087026514229927,
+        "modifier_accuracy": 0.9841170974774214,
+        "tone_accuracy": 0.9560884459669885,
+        "error_categories": {
+          "tone_missing": 56,
+          "tone_wrong": 93,
+          "tone_added": 77,
+          "modifier_wrong": 54,
+          "d_stroke": 21,
+          "combined": 57
+        }
+      },
+      "43": {
+        "words": 7191,
+        "base_correct_words": 6441,
+        "exact_words": 6025,
+        "diacritic_errors": 373,
+        "base_accuracy": 0.8957029620358782,
+        "der": 0.05791026238161776,
+        "uder": 0.051870393547489915,
+        "word_accuracy": 0.8378528716451119,
+        "one_minus_ned": 0.9097916849457248,
+        "modifier_accuracy": 0.9850954820680019,
+        "tone_accuracy": 0.9538891476478808,
+        "error_categories": {
+          "tone_missing": 62,
+          "tone_wrong": 105,
+          "tone_added": 81,
+          "modifier_wrong": 50,
+          "d_stroke": 24,
+          "combined": 51
+        }
+      },
+      "44": {
+        "words": 7191,
+        "base_correct_words": 6428,
+        "exact_words": 6034,
+        "diacritic_errors": 354,
+        "base_accuracy": 0.8938951467111668,
+        "der": 0.05507156191661481,
+        "uder": 0.049228201919065497,
+        "word_accuracy": 0.8391044361006814,
+        "one_minus_ned": 0.909879101442908,
+        "modifier_accuracy": 0.9853764779091475,
+        "tone_accuracy": 0.955818294959552,
+        "error_categories": {
+          "tone_missing": 64,
+          "tone_wrong": 97,
+          "tone_added": 73,
+          "modifier_wrong": 50,
+          "d_stroke": 17,
+          "combined": 53
+        }
+      }
+    },
+    "by": {
+      "42": "run_info.json",
+      "43": "run_info.json",
+      "44": "run_info.json"
+    }
+  },
+  "dictionary_forms": 3791
+}

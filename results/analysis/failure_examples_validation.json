@@ -1,0 +1,264 @@
+{
+  "split": "validation",
+  "rule": "per (pair, direction, error category) quota: the losing model makes that error in every seed; the same wrong reading in every seed first; then crops at least as wide as high; then the tallest crop; ties by LMDB index. A pair without quotas gives every word. Words rejected in the review are left out before the rule runs.",
+  "plan": [
+    {
+      "baseline": "E0_pretrained",
+      "model": "E2",
+      "held_out_only": false,
+      "quotas": [
+        [
+          "lost",
+          "tone_added",
+          1
+        ],
+        [
+          "lost",
+          "modifier_wrong",
+          1
+        ],
+        [
+          "lost",
+          "tone_wrong",
+          1
+        ],
+        [
+          "lost",
+          "base_error",
+          1
+        ],
+        [
+          "gained",
+          "modifier_wrong",
+          1
+        ],
+        [
+          "gained",
+          "tone_wrong",
+          1
+        ],
+        [
+          "gained",
+          "tone_missing",
+          1
+        ]
+      ]
+    },
+    {
+      "baseline": "E7_E0_pretrained",
+      "model": "E7_E2",
+      "held_out_only": true,
+      "quotas": [
+        [
+          "gained",
+          "modifier_wrong",
+          1
+        ],
+        [
+          "gained",
+          "tone_wrong",
+          1
+        ],
+        [
+          "gained",
+          "tone_missing",
+          1
+        ]
+      ]
+    },
+    {
+      "baseline": "E2",
+      "model": "E5",
+      "held_out_only": false,
+      "quotas": null
+    }
+  ],
+  "chosen": [
+    {
+      "baseline": "E0_pretrained",
+      "model": "E2",
+      "kind": "lost",
+      "outcome": "tone_added",
+      "lmdb_index": 2880,
+      "rule": "same category in every seed",
+      "crop_size": [
+        37,
+        144
+      ]
+    },
+    {
+      "baseline": "E0_pretrained",
+      "model": "E2",
+      "kind": "lost",
+      "outcome": "modifier_wrong",
+      "lmdb_index": 6064,
+      "rule": "same reading in every seed",
+      "crop_size": [
+        53,
+        25
+      ]
+    },
+    {
+      "baseline": "E0_pretrained",
+      "model": "E2",
+      "kind": "lost",
+      "outcome": "tone_wrong",
+      "lmdb_index": 6840,
+      "rule": "same reading in every seed",
+      "crop_size": [
+        34,
+        22
+      ]
+    },
+    {
+      "baseline": "E0_pretrained",
+      "model": "E2",
+      "kind": "gained",
+      "outcome": "modifier_wrong",
+      "lmdb_index": 5306,
+      "rule": "same reading in every seed",
+      "crop_size": [
+        33,
+        23
+      ]
+    },
+    {
+      "baseline": "E0_pretrained",
+      "model": "E2",
+      "kind": "gained",
+      "outcome": "tone_wrong",
+      "lmdb_index": 1332,
+      "rule": "same reading in every seed",
+      "crop_size": [
+        44,
+        22
+      ]
+    },
+    {
+      "baseline": "E0_pretrained",
+      "model": "E2",
+      "kind": "gained",
+      "outcome": "tone_missing",
+      "lmdb_index": 2463,
+      "rule": "same reading in every seed",
+      "crop_size": [
+        88,
+        24
+      ]
+    },
+    {
+      "baseline": "E7_E0_pretrained",
+      "model": "E7_E2",
+      "kind": "gained",
+      "outcome": "modifier_wrong",
+      "lmdb_index": 2903,
+      "rule": "same reading in every seed",
+      "crop_size": [
+        73,
+        68
+      ]
+    },
+    {
+      "baseline": "E7_E0_pretrained",
+      "model": "E7_E2",
+      "kind": "gained",
+      "outcome": "tone_wrong",
+      "lmdb_index": 6087,
+      "rule": "same reading in every seed",
+      "crop_size": [
+        336,
+        138
+      ]
+    },
+    {
+      "baseline": "E7_E0_pretrained",
+      "model": "E7_E2",
+      "kind": "gained",
+      "outcome": "tone_missing",
+      "lmdb_index": 1455,
+      "rule": "same reading in every seed",
+      "crop_size": [
+        199,
+        94
+      ]
+    },
+    {
+      "baseline": "E2",
+      "model": "E5",
+      "kind": "gained",
+      "outcome": "tone_missing",
+      "lmdb_index": 2475,
+      "rule": "every word of the pair",
+      "crop_size": [
+        67,
+        49
+      ]
+    },
+    {
+      "baseline": "E2",
+      "model": "E5",
+      "kind": "gained",
+      "outcome": "tone_missing",
+      "lmdb_index": 6844,
+      "rule": "every word of the pair",
+      "crop_size": [
+        56,
+        23
+      ]
+    }
+  ],
+  "shortfalls": [
+    {
+      "baseline": "E0_pretrained",
+      "model": "E2",
+      "kind": "lost",
+      "outcome": "base_error",
+      "wanted": 1,
+      "found": 0
+    }
+  ],
+  "review": {
+    "split": "validation",
+    "date": "2026-12-11",
+    "checked_by_a_person": true,
+    "person": "member C, 2026-12-11",
+    "rejected": [
+      {
+        "model": "E2",
+        "baseline": "E0_pretrained",
+        "lmdb_index": 2638,
+        "reason": "illegible"
+      },
+      {
+        "model": "E2",
+        "baseline": "E0_pretrained",
+        "lmdb_index": 4058,
+        "reason": "illegible"
+      },
+      {
+        "model": "E2",
+        "baseline": "E0_pretrained",
+        "lmdb_index": 6624,
+        "reason": "mark_not_visible"
+      },
+      {
+        "model": "E2",
+        "baseline": "E0_pretrained",
+        "lmdb_index": 1148,
+        "reason": "blurry"
+      },
+      {
+        "model": "E5",
+        "baseline": "E2",
+        "lmdb_index": 2210,
+        "reason": "too_small"
+      },
+      {
+        "model": "E5",
+        "baseline": "E2",
+        "lmdb_index": 6187,
+        "reason": "label_not_matching_image"
+      }
+    ]
+  }
+}

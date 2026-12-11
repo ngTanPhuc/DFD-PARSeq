@@ -1,0 +1,87 @@
+% Architecture figure of the Proposed Method section. Member C, 11 Dec 2026.
+% Build:  pdflatex architecture.tex   (from reports/figures/; needs tikz, standalone, vntex,
+%         lmodern). architecture.pdf was built on 11 Dec 2026 on a MiKTeX install without
+%         infwarerr.sty, so epstopdf-base (not used by this figure) was stubbed on the command
+%         line; a complete TeX install needs no such step.
+% Use:    \includegraphics[width=\textwidth]{../figures/architecture.pdf}
+% The figure holds no dataset content: the word crop is a labelled box.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T5,T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\newcommand{\vn}[1]{{\fontencoding{T5}\selectfont #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\scriptsize,
+    blk/.style={draw, rounded corners=2pt, minimum height=8mm, align=center, inner sep=3pt},
+    parseq/.style={blk, fill=black!8},
+    ours/.style={blk, fill=blue!12, draw=blue!60!black},
+    opt/.style={ours, densely dashed},
+    arr/.style={-{Stealth[length=1.6mm]}, semithick},
+    eg/.style={font=\scriptsize\itshape, text=blue!50!black, inner sep=1.5pt},
+  ]
+
+  % Main row: PARSeq's encoder and decoder, unchanged.
+  \node[parseq] (enc) at (0,0) {ViT encoder\\12 layers};
+  \node[parseq, above=6mm of enc] (img) {word crop\\$32{\times}128$};
+  \node[parseq, right=4mm of enc] (dec) {decoder\\1 layer};
+
+  % The three heads replace the single output layer.
+  \node[ours, right=11mm of dec, minimum width=21mm] (mod) {modifier head\\5 classes};
+  \node[ours, above=2mm of mod, minimum width=21mm] (base) {base head\\96 classes};
+  \node[ours, below=2mm of mod, minimum width=21mm] (tone) {tone head\\6 classes};
+
+  % Scores over the valid characters, then the arg max.
+  \node[ours, right=18mm of mod] (tab) {scores $s_i(c)$ of the\\229 valid classes\\(sum of the three\\log-probabilities)};
+  \node[parseq, right=4mm of tab] (amax) {$\arg\max$};
+
+  \draw[arr] (img) -- (enc);
+  \draw[arr] (enc) -- (dec);
+  \coordinate (split) at ($(dec.east)+(5.5mm,0)$);
+  \draw[semithick] (dec.east) -- node[above, inner sep=2pt] {$\mathbf{h}_i$} (split);
+  \draw[arr] (split) |- (base.west);
+  \draw[arr] (split) -- (mod.west);
+  \draw[arr] (split) |- (tone.west);
+  \coordinate (join) at ($(tab.west)+(-3mm,0)$);
+  \draw[semithick] (base.east) -| (join);
+  \draw[semithick] (tone.east) -| (join);
+  \draw[arr] (mod.east) -- (tab.west);
+  \draw[arr] (tab) -- (amax);
+
+  % The example: one character read as three components.
+  \node[eg, anchor=south west] at (base.east) {e};
+  \node[eg, anchor=south west] at (mod.east) {circumflex};
+  \node[eg, anchor=south west] at (tone.east) {acute};
+  \node[eg, font=\normalsize, anchor=south] at ($(amax.north)+(0,1pt)$) {\vn{\'{\^e}}};
+
+  % Context of the decoder and the autoregressive feedback.
+  \node[parseq, below=11mm of dec] (ctx) {embedding of the\\previous characters};
+  \node[parseq, left=5mm of ctx] (pq) {position\\queries};
+  \node[opt, below=3mm of ctx] (fac) {optional: sum of base,\\modifier and tone embeddings};
+  \draw[arr] (ctx) -- (dec);
+  \draw[arr] (pq.north) |- ($(dec.south west)+(0,-4mm)$) -| ($(dec.south)+(-3mm,0)$);
+  \draw[densely dashed, blue!60!black] (fac) -- (ctx);
+  \coordinate (back) at (amax.south |- ctx.east);
+  \draw[semithick] (amax.south) -- (back);
+  \draw[arr] (back) -- node[midway, below, inner sep=2pt, align=center]
+      {previous characters\\(autoregressive decoding, then one refinement pass)} (ctx.east);
+
+  % Output: the final scores, the optional decode-time mask, the string.
+  \node[opt, above=9mm of tab] (mask) {optional: soft syllable mask\\(decode time, no training)};
+  \node[blk, right=5mm of mask] (out) {Unicode\\string};
+  \draw[arr] (tab) -- node[right, inner sep=2pt] {final scores} (mask);
+  \draw[arr] (mask) -- (out);
+
+  % Legend.
+  \node[parseq, minimum height=3mm, minimum width=5mm, inner sep=0pt,
+        right=8mm of fac.east, anchor=west] (l1) {};
+  \node[right=1mm of l1, inner sep=0pt] (l1t) {PARSeq, unchanged};
+  \node[ours, minimum height=3mm, minimum width=5mm, inner sep=0pt, right=4mm of l1t] (l2) {};
+  \node[right=1mm of l2, inner sep=0pt] (l2t) {ours};
+  \node[opt, minimum height=3mm, minimum width=5mm, inner sep=0pt, right=4mm of l2t] (l3) {};
+  \node[right=1mm of l3, inner sep=0pt] {ours, optional};
+\end{tikzpicture}
+\end{document}

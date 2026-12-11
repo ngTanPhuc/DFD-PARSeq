@@ -1,0 +1,44 @@
+{
+  "split": "validation",
+  "date": "2026-12-11",
+  "checked_by_a_person": true,
+  "person": "member C, 2026-12-11",
+  "rejected": [
+    {
+      "model": "E2",
+      "baseline": "E0_pretrained",
+      "lmdb_index": 2638,
+      "reason": "illegible"
+    },
+    {
+      "model": "E2",
+      "baseline": "E0_pretrained",
+      "lmdb_index": 4058,
+      "reason": "illegible"
+    },
+    {
+      "model": "E2",
+      "baseline": "E0_pretrained",
+      "lmdb_index": 6624,
+      "reason": "mark_not_visible"
+    },
+    {
+      "model": "E2",
+      "baseline": "E0_pretrained",
+      "lmdb_index": 1148,
+      "reason": "blurry"
+    },
+    {
+      "model": "E5",
+      "baseline": "E2",
+      "lmdb_index": 2210,
+      "reason": "too_small"
+    },
+    {
+      "model": "E5",
+      "baseline": "E2",
+      "lmdb_index": 6187,
+      "reason": "label_not_matching_image"
+    }
+  ]
+}

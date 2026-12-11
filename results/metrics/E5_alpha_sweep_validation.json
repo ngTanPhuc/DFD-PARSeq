@@ -1,0 +1,643 @@
+{
+  "experiment": "E5",
+  "source_experiment": "E2",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "selected_alpha": "4",
+  "selection_rule": "lowest mean DER with mean word accuracy >= alpha 0; ties: smaller",
+  "sweep": {
+    "0": {
+      "per_seed": {
+        "42": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6417,
+            "exact_words": 5964,
+            "diacritic_errors": 413,
+            "base_accuracy": 0.8923654568210263,
+            "der": 0.06436029297179367,
+            "uder": 0.05743290223890975,
+            "word_accuracy": 0.8293700458906967,
+            "one_minus_ned": 0.9062168916664215,
+            "modifier_accuracy": 0.9822346891070594,
+            "tone_accuracy": 0.9493532803490727,
+            "error_categories": {
+              "tone_missing": 72,
+              "tone_wrong": 107,
+              "tone_added": 93,
+              "modifier_wrong": 62,
+              "d_stroke": 20,
+              "combined": 59
+            }
+          },
+          "mask_effect": {
+            "changed": 0,
+            "fixed": 0,
+            "broken": 0
+          }
+        },
+        "43": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6433,
+            "exact_words": 5988,
+            "diacritic_errors": 407,
+            "base_accuracy": 0.8945904602975943,
+            "der": 0.06326752681486088,
+            "uder": 0.05659852593519677,
+            "word_accuracy": 0.8327075511055486,
+            "one_minus_ned": 0.9078852443906446,
+            "modifier_accuracy": 0.9816570806777554,
+            "tone_accuracy": 0.9505673869112389,
+            "error_categories": {
+              "tone_missing": 70,
+              "tone_wrong": 107,
+              "tone_added": 90,
+              "modifier_wrong": 68,
+              "d_stroke": 18,
+              "combined": 54
+            }
+          },
+          "mask_effect": {
+            "changed": 0,
+            "fixed": 0,
+            "broken": 0
+          }
+        },
+        "44": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6421,
+            "exact_words": 5985,
+            "diacritic_errors": 393,
+            "base_accuracy": 0.8929217076901683,
+            "der": 0.061205419716555055,
+            "uder": 0.05465164789319983,
+            "word_accuracy": 0.8322903629536921,
+            "one_minus_ned": 0.906777828699274,
+            "modifier_accuracy": 0.9825572340756892,
+            "tone_accuracy": 0.9523438716710793,
+            "error_categories": {
+              "tone_missing": 68,
+              "tone_wrong": 111,
+              "tone_added": 82,
+              "modifier_wrong": 68,
+              "d_stroke": 14,
+              "combined": 50
+            }
+          },
+          "mask_effect": {
+            "changed": 0,
+            "fixed": 0,
+            "broken": 0
+          }
+        }
+      },
+      "base_accuracy": 0.8932925416029296,
+      "base_accuracy_std": 0.0011579285214663585,
+      "der": 0.06294441316773654,
+      "der_std": 0.0016020637115525317,
+      "uder": 0.05622769202243545,
+      "uder_std": 0.0014272288803912905,
+      "word_accuracy": 0.8314559866499791,
+      "word_accuracy_std": 0.0018184809943849042,
+      "one_minus_ned": 0.9069599882521133,
+      "one_minus_ned_std": 0.0008489621782644909,
+      "modifier_accuracy": 0.9821496679535013,
+      "modifier_accuracy_std": 0.0004560597355250774,
+      "tone_accuracy": 0.9507548463104636,
+      "tone_accuracy_std": 0.0015040827382772042,
+      "changed": 0,
+      "fixed": 0,
+      "broken": 0
+    },
+    "1": {
+      "per_seed": {
+        "42": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6417,
+            "exact_words": 5971,
+            "diacritic_errors": 406,
+            "base_accuracy": 0.8923654568210263,
+            "der": 0.06326944054854293,
+            "uder": 0.05645946321791128,
+            "word_accuracy": 0.8303434849116952,
+            "one_minus_ned": 0.9065751437142857,
+            "modifier_accuracy": 0.9825463612279881,
+            "tone_accuracy": 0.9502882967118591,
+            "error_categories": {
+              "tone_missing": 70,
+              "tone_wrong": 108,
+              "tone_added": 88,
+              "modifier_wrong": 60,
+              "d_stroke": 21,
+              "combined": 59
+            }
+          },
+          "mask_effect": {
+            "changed": 23,
+            "fixed": 7,
+            "broken": 0
+          }
+        },
+        "43": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6433,
+            "exact_words": 5994,
+            "diacritic_errors": 401,
+            "base_accuracy": 0.8945904602975943,
+            "der": 0.06233483600186538,
+            "uder": 0.0557641496314838,
+            "word_accuracy": 0.8335419274092616,
+            "one_minus_ned": 0.9081054270263467,
+            "modifier_accuracy": 0.9824343230219182,
+            "tone_accuracy": 0.9510337323177367,
+            "error_categories": {
+              "tone_missing": 68,
+              "tone_wrong": 109,
+              "tone_added": 89,
+              "modifier_wrong": 65,
+              "d_stroke": 18,
+              "combined": 52
+            }
+          },
+          "mask_effect": {
+            "changed": 19,
+            "fixed": 6,
+            "broken": 0
+          }
+        },
+        "44": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6421,
+            "exact_words": 5990,
+            "diacritic_errors": 388,
+            "base_accuracy": 0.8929217076901683,
+            "der": 0.06042672480921975,
+            "uder": 0.05395633430677235,
+            "word_accuracy": 0.8329856765401196,
+            "one_minus_ned": 0.9069879679165054,
+            "modifier_accuracy": 0.9834916679644915,
+            "tone_accuracy": 0.9523438716710793,
+            "error_categories": {
+              "tone_missing": 69,
+              "tone_wrong": 111,
+              "tone_added": 83,
+              "modifier_wrong": 63,
+              "d_stroke": 14,
+              "combined": 48
+            }
+          },
+          "mask_effect": {
+            "changed": 21,
+            "fixed": 7,
+            "broken": 2
+          }
+        }
+      },
+      "base_accuracy": 0.8932925416029296,
+      "base_accuracy_std": 0.0011579285214663585,
+      "der": 0.062010333786542686,
+      "der_std": 0.0014488735139621188,
+      "uder": 0.055393315718722476,
+      "uder_std": 0.0012921114230534819,
+      "word_accuracy": 0.8322903629536921,
+      "word_accuracy_std": 0.0017088312790216175,
+      "one_minus_ned": 0.9072228462190459,
+      "one_minus_ned_std": 0.0007917181421101233,
+      "modifier_accuracy": 0.9828241174047992,
+      "modifier_accuracy_std": 0.0005808235121049098,
+      "tone_accuracy": 0.951221966900225,
+      "tone_accuracy_std": 0.001040635044949308,
+      "changed": 63,
+      "fixed": 20,
+      "broken": 2
+    },
+    "2": {
+      "per_seed": {
+        "42": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6417,
+            "exact_words": 5969,
+            "diacritic_errors": 408,
+            "base_accuracy": 0.8923654568210263,
+            "der": 0.06358111266947171,
+            "uder": 0.05673758865248227,
+            "word_accuracy": 0.8300653594771242,
+            "one_minus_ned": 0.9064134557136323,
+            "modifier_accuracy": 0.982858033348917,
+            "tone_accuracy": 0.9501324606513948,
+            "error_categories": {
+              "tone_missing": 73,
+              "tone_wrong": 109,
+              "tone_added": 87,
+              "modifier_wrong": 60,
+              "d_stroke": 21,
+              "combined": 58
+            }
+          },
+          "mask_effect": {
+            "changed": 47,
+            "fixed": 11,
+            "broken": 6
+          }
+        },
+        "43": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6433,
+            "exact_words": 5997,
+            "diacritic_errors": 398,
+            "base_accuracy": 0.8945904602975943,
+            "der": 0.061868490595367635,
+            "uder": 0.05534696147962731,
+            "word_accuracy": 0.833959115561118,
+            "one_minus_ned": 0.908153105672273,
+            "modifier_accuracy": 0.9824343230219182,
+            "tone_accuracy": 0.9511891807865692,
+            "error_categories": {
+              "tone_missing": 69,
+              "tone_wrong": 109,
+              "tone_added": 86,
+              "modifier_wrong": 63,
+              "d_stroke": 17,
+              "combined": 54
+            }
+          },
+          "mask_effect": {
+            "changed": 37,
+            "fixed": 11,
+            "broken": 2
+          }
+        },
+        "44": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6421,
+            "exact_words": 5994,
+            "diacritic_errors": 384,
+            "base_accuracy": 0.8929217076901683,
+            "der": 0.0598037688833515,
+            "uder": 0.05340008343763037,
+            "word_accuracy": 0.8335419274092616,
+            "one_minus_ned": 0.9071579334598543,
+            "modifier_accuracy": 0.9839588849088927,
+            "tone_accuracy": 0.9528110886154805,
+            "error_categories": {
+              "tone_missing": 70,
+              "tone_wrong": 111,
+              "tone_added": 80,
+              "modifier_wrong": 62,
+              "d_stroke": 15,
+              "combined": 46
+            }
+          },
+          "mask_effect": {
+            "changed": 37,
+            "fixed": 12,
+            "broken": 3
+          }
+        }
+      },
+      "base_accuracy": 0.8932925416029296,
+      "base_accuracy_std": 0.0011579285214663585,
+      "der": 0.06175112404939695,
+      "der_std": 0.001891404953789656,
+      "uder": 0.05516154452324665,
+      "uder_std": 0.0016764605126802134,
+      "word_accuracy": 0.832522134149168,
+      "word_accuracy_std": 0.0021378301687479673,
+      "one_minus_ned": 0.9072414982819199,
+      "one_minus_ned_std": 0.0008728303410542134,
+      "modifier_accuracy": 0.9830837470932426,
+      "modifier_accuracy_std": 0.000786944888532182,
+      "tone_accuracy": 0.9513775766844815,
+      "tone_accuracy_std": 0.0013492152175461443,
+      "changed": 121,
+      "fixed": 34,
+      "broken": 11
+    },
+    "4": {
+      "per_seed": {
+        "42": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6417,
+            "exact_words": 5973,
+            "diacritic_errors": 404,
+            "base_accuracy": 0.8923654568210263,
+            "der": 0.06295776842761415,
+            "uder": 0.056181337783340286,
+            "word_accuracy": 0.8306216103462661,
+            "one_minus_ned": 0.9066290029254248,
+            "modifier_accuracy": 0.9831697054698457,
+            "tone_accuracy": 0.9504441327723235,
+            "error_categories": {
+              "tone_missing": 76,
+              "tone_wrong": 109,
+              "tone_added": 85,
+              "modifier_wrong": 59,
+              "d_stroke": 20,
+              "combined": 55
+            }
+          },
+          "mask_effect": {
+            "changed": 63,
+            "fixed": 16,
+            "broken": 7
+          }
+        },
+        "43": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6433,
+            "exact_words": 5998,
+            "diacritic_errors": 397,
+            "base_accuracy": 0.8945904602975943,
+            "der": 0.061713042126535056,
+            "uder": 0.05520789876234181,
+            "word_accuracy": 0.8340981782784036,
+            "one_minus_ned": 0.9081948244874587,
+            "modifier_accuracy": 0.9824343230219182,
+            "tone_accuracy": 0.9515000777242344,
+            "error_categories": {
+              "tone_missing": 68,
+              "tone_wrong": 111,
+              "tone_added": 84,
+              "modifier_wrong": 64,
+              "d_stroke": 17,
+              "combined": 53
+            }
+          },
+          "mask_effect": {
+            "changed": 51,
+            "fixed": 15,
+            "broken": 5
+          }
+        },
+        "44": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6421,
+            "exact_words": 5994,
+            "diacritic_errors": 384,
+            "base_accuracy": 0.8929217076901683,
+            "der": 0.0598037688833515,
+            "uder": 0.05340008343763037,
+            "word_accuracy": 0.8335419274092616,
+            "one_minus_ned": 0.9071092615088044,
+            "modifier_accuracy": 0.9838031459274257,
+            "tone_accuracy": 0.9528110886154805,
+            "error_categories": {
+              "tone_missing": 69,
+              "tone_wrong": 112,
+              "tone_added": 79,
+              "modifier_wrong": 62,
+              "d_stroke": 15,
+              "combined": 47
+            }
+          },
+          "mask_effect": {
+            "changed": 44,
+            "fixed": 13,
+            "broken": 4
+          }
+        }
+      },
+      "base_accuracy": 0.8932925416029296,
+      "base_accuracy_std": 0.0011579285214663585,
+      "der": 0.061491526479166905,
+      "der_std": 0.0015886252446137019,
+      "uder": 0.054929773327770826,
+      "uder_std": 0.001411332438477572,
+      "word_accuracy": 0.8327539053446438,
+      "word_accuracy_std": 0.0018674488553732946,
+      "one_minus_ned": 0.9073110296405626,
+      "one_minus_ned_std": 0.0008021733449058614,
+      "modifier_accuracy": 0.9831357248063965,
+      "modifier_accuracy_std": 0.000685043831281467,
+      "tone_accuracy": 0.9515850997040128,
+      "tone_accuracy_std": 0.0011857662263902492,
+      "changed": 158,
+      "fixed": 44,
+      "broken": 16
+    },
+    "8": {
+      "per_seed": {
+        "42": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6417,
+            "exact_words": 5969,
+            "diacritic_errors": 408,
+            "base_accuracy": 0.8923654568210263,
+            "der": 0.06358111266947171,
+            "uder": 0.05673758865248227,
+            "word_accuracy": 0.8300653594771242,
+            "one_minus_ned": 0.9063868020261526,
+            "modifier_accuracy": 0.9823905251675238,
+            "tone_accuracy": 0.9505999688327879,
+            "error_categories": {
+              "tone_missing": 75,
+              "tone_wrong": 109,
+              "tone_added": 85,
+              "modifier_wrong": 61,
+              "d_stroke": 20,
+              "combined": 58
+            }
+          },
+          "mask_effect": {
+            "changed": 69,
+            "fixed": 16,
+            "broken": 11
+          }
+        },
+        "43": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6433,
+            "exact_words": 5995,
+            "diacritic_errors": 400,
+            "base_accuracy": 0.8945904602975943,
+            "der": 0.0621793875330328,
+            "uder": 0.055625086914198305,
+            "word_accuracy": 0.8336809901265471,
+            "one_minus_ned": 0.9080082486751008,
+            "modifier_accuracy": 0.9819679776154205,
+            "tone_accuracy": 0.9515000777242344,
+            "error_categories": {
+              "tone_missing": 69,
+              "tone_wrong": 111,
+              "tone_added": 83,
+              "modifier_wrong": 66,
+              "d_stroke": 17,
+              "combined": 54
+            }
+          },
+          "mask_effect": {
+            "changed": 60,
+            "fixed": 16,
+            "broken": 9
+          }
+        },
+        "44": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6421,
+            "exact_words": 5989,
+            "diacritic_errors": 389,
+            "base_accuracy": 0.8929217076901683,
+            "der": 0.06058246379068681,
+            "uder": 0.05409539702405785,
+            "word_accuracy": 0.8328466138228341,
+            "one_minus_ned": 0.9067523338677717,
+            "modifier_accuracy": 0.9833359289830245,
+            "tone_accuracy": 0.9524996106525463,
+            "error_categories": {
+              "tone_missing": 71,
+              "tone_wrong": 112,
+              "tone_added": 79,
+              "modifier_wrong": 63,
+              "d_stroke": 15,
+              "combined": 49
+            }
+          },
+          "mask_effect": {
+            "changed": 58,
+            "fixed": 13,
+            "broken": 9
+          }
+        }
+      },
+      "base_accuracy": 0.8932925416029296,
+      "base_accuracy_std": 0.0011579285214663585,
+      "der": 0.062114321331063774,
+      "der_std": 0.0015003829452971292,
+      "uder": 0.05548602419691281,
+      "uder_std": 0.0013265737747419628,
+      "word_accuracy": 0.8321976544755018,
+      "word_accuracy_std": 0.001893160696858275,
+      "one_minus_ned": 0.907049128189675,
+      "one_minus_ned_std": 0.0008504924814375782,
+      "modifier_accuracy": 0.9825648105886563,
+      "modifier_accuracy_std": 0.0007004315041792854,
+      "tone_accuracy": 0.9515332190698562,
+      "tone_accuracy_std": 0.0009502544514160415,
+      "changed": 187,
+      "fixed": 45,
+      "broken": 29
+    },
+    "hard": {
+      "per_seed": {
+        "42": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6417,
+            "exact_words": 5968,
+            "diacritic_errors": 409,
+            "base_accuracy": 0.8923654568210263,
+            "der": 0.06373694872993611,
+            "uder": 0.056876651369767765,
+            "word_accuracy": 0.8299262967598386,
+            "one_minus_ned": 0.9062631907218989,
+            "modifier_accuracy": 0.9822346891070594,
+            "tone_accuracy": 0.9505999688327879,
+            "error_categories": {
+              "tone_missing": 75,
+              "tone_wrong": 109,
+              "tone_added": 85,
+              "modifier_wrong": 61,
+              "d_stroke": 20,
+              "combined": 59
+            }
+          },
+          "mask_effect": {
+            "changed": 71,
+            "fixed": 16,
+            "broken": 12
+          }
+        },
+        "43": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6433,
+            "exact_words": 5991,
+            "diacritic_errors": 404,
+            "base_accuracy": 0.8945904602975943,
+            "der": 0.06280118140836313,
+            "uder": 0.056181337783340286,
+            "word_accuracy": 0.833124739257405,
+            "one_minus_ned": 0.9077069461209821,
+            "modifier_accuracy": 0.9813461837400902,
+            "tone_accuracy": 0.9515000777242344,
+            "error_categories": {
+              "tone_missing": 69,
+              "tone_wrong": 111,
+              "tone_added": 83,
+              "modifier_wrong": 67,
+              "d_stroke": 17,
+              "combined": 57
+            }
+          },
+          "mask_effect": {
+            "changed": 64,
+            "fixed": 16,
+            "broken": 13
+          }
+        },
+        "44": {
+          "metrics": {
+            "words": 7191,
+            "base_correct_words": 6421,
+            "exact_words": 5986,
+            "diacritic_errors": 392,
+            "base_accuracy": 0.8929217076901683,
+            "der": 0.06104968073508799,
+            "uder": 0.054512585175914334,
+            "word_accuracy": 0.8324294256709777,
+            "one_minus_ned": 0.9065437397918434,
+            "modifier_accuracy": 0.9828687120386232,
+            "tone_accuracy": 0.9524996106525463,
+            "error_categories": {
+              "tone_missing": 71,
+              "tone_wrong": 112,
+              "tone_added": 79,
+              "modifier_wrong": 64,
+              "d_stroke": 15,
+              "combined": 51
+            }
+          },
+          "mask_effect": {
+            "changed": 62,
+            "fixed": 13,
+            "broken": 12
+          }
+        }
+      },
+      "base_accuracy": 0.8932925416029296,
+      "base_accuracy_std": 0.0011579285214663585,
+      "der": 0.06252927029112908,
+      "der_std": 0.0013641129208355014,
+      "uder": 0.055856858109674126,
+      "uder_std": 0.001214976352114326,
+      "word_accuracy": 0.8318268205627405,
+      "word_accuracy_std": 0.0016822182646478682,
+      "one_minus_ned": 0.9068379588782415,
+      "one_minus_ned_std": 0.0007655266593634652,
+      "modifier_accuracy": 0.982149861628591,
+      "modifier_accuracy_std": 0.0007648005496768243,
+      "tone_accuracy": 0.9515332190698562,
+      "tone_accuracy_std": 0.0009502544514160415,
+      "changed": 197,
+      "fixed": 45,
+      "broken": 37
+    }
+  }
+}
