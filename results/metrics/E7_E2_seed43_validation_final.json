@@ -1,0 +1,215 @@
+{
+  "experiment": "E7_E2",
+  "seed": 43,
+  "split": "validation",
+  "checkpoint": "final.ckpt",
+  "checkpoint_kind": "final",
+  "torch_version": "2.11.0+cu130",
+  "device": "cuda",
+  "metrics": {
+    "words": 7191,
+    "base_correct_words": 6435,
+    "exact_words": 5911,
+    "diacritic_errors": 498,
+    "base_accuracy": 0.8948685857321652,
+    "der": 0.0773892773892774,
+    "uder": 0.06925323320817689,
+    "word_accuracy": 0.8219997218745654,
+    "one_minus_ned": 0.9047694418693353,
+    "modifier_accuracy": 0.9752913752913753,
+    "tone_accuracy": 0.9425019425019425,
+    "error_categories": {
+      "tone_missing": 93,
+      "tone_wrong": 133,
+      "tone_added": 85,
+      "modifier_wrong": 100,
+      "d_stroke": 23,
+      "combined": 64
+    }
+  },
+  "holdout": {
+    "combinations": [
+      "ỵ",
+      "ẳ",
+      "ẽ",
+      "ẵ",
+      "ỡ",
+      "ỳ",
+      "è",
+      "ằ",
+      "ẫ",
+      "ẹ",
+      "õ",
+      "ỏ",
+      "ỷ",
+      "ũ",
+      "ỗ",
+      "ỹ",
+      "ặ",
+      "é",
+      "ù",
+      "ẻ"
+    ],
+    "words": 227,
+    "metrics": {
+      "words": 227,
+      "base_correct_words": 200,
+      "exact_words": 69,
+      "diacritic_errors": 131,
+      "base_accuracy": 0.8810572687224669,
+      "der": 0.655,
+      "uder": 0.5770925110132159,
+      "word_accuracy": 0.3039647577092511,
+      "one_minus_ned": 0.6897454723445913,
+      "modifier_accuracy": 0.71,
+      "tone_accuracy": 0.585,
+      "error_categories": {
+        "tone_missing": 30,
+        "tone_wrong": 42,
+        "tone_added": 0,
+        "modifier_wrong": 48,
+        "d_stroke": 0,
+        "combined": 11
+      }
+    },
+    "other_words": 6964,
+    "other_metrics": {
+      "words": 6964,
+      "base_correct_words": 6235,
+      "exact_words": 5842,
+      "diacritic_errors": 367,
+      "base_accuracy": 0.8953187823090178,
+      "der": 0.058861267040898155,
+      "uder": 0.05269959793222286,
+      "word_accuracy": 0.8388856978747846,
+      "one_minus_ned": 0.9117784081361527,
+      "modifier_accuracy": 0.9838011226944667,
+      "tone_accuracy": 0.9539695268644748,
+      "error_categories": {
+        "tone_missing": 63,
+        "tone_wrong": 91,
+        "tone_added": 85,
+        "modifier_wrong": 52,
+        "d_stroke": 23,
+        "combined": 53
+      }
+    },
+    "positions": 227,
+    "positions_scored": 200,
+    "positions_correct": 69,
+    "recall": 0.3039647577092511,
+    "accuracy_when_base_correct": 0.345,
+    "predictions_writing_one": 92,
+    "per_combination": {
+      "ỵ": {
+        "positions": 1,
+        "scored": 1,
+        "correct": 1
+      },
+      "ẳ": {
+        "positions": 2,
+        "scored": 2,
+        "correct": 2
+      },
+      "ẽ": {
+        "positions": 4,
+        "scored": 4,
+        "correct": 0
+      },
+      "ẵ": {
+        "positions": 3,
+        "scored": 3,
+        "correct": 0
+      },
+      "ỡ": {
+        "positions": 2,
+        "scored": 2,
+        "correct": 1
+      },
+      "ỳ": {
+        "positions": 13,
+        "scored": 12,
+        "correct": 2
+      },
+      "è": {
+        "positions": 10,
+        "scored": 9,
+        "correct": 3
+      },
+      "ằ": {
+        "positions": 9,
+        "scored": 9,
+        "correct": 4
+      },
+      "ẫ": {
+        "positions": 5,
+        "scored": 5,
+        "correct": 1
+      },
+      "ẹ": {
+        "positions": 12,
+        "scored": 11,
+        "correct": 3
+      },
+      "õ": {
+        "positions": 10,
+        "scored": 10,
+        "correct": 2
+      },
+      "ỏ": {
+        "positions": 11,
+        "scored": 10,
+        "correct": 5
+      },
+      "ỷ": {
+        "positions": 14,
+        "scored": 11,
+        "correct": 7
+      },
+      "ũ": {
+        "positions": 5,
+        "scored": 4,
+        "correct": 1
+      },
+      "ỗ": {
+        "positions": 10,
+        "scored": 10,
+        "correct": 2
+      },
+      "ỹ": {
+        "positions": 14,
+        "scored": 13,
+        "correct": 0
+      },
+      "ặ": {
+        "positions": 32,
+        "scored": 26,
+        "correct": 12
+      },
+      "é": {
+        "positions": 21,
+        "scored": 15,
+        "correct": 7
+      },
+      "ù": {
+        "positions": 27,
+        "scored": 22,
+        "correct": 15
+      },
+      "ẻ": {
+        "positions": 22,
+        "scored": 21,
+        "correct": 1
+      }
+    }
+  },
+  "three_head_diagnostics": {
+    "mode": "teacher-forced, canonical order",
+    "positions": 33935,
+    "base_accuracy": 0.9550316782083395,
+    "modifier_accuracy": 0.9895388242227788,
+    "tone_accuracy": 0.9818476499189627,
+    "all_three_accuracy": 0.9356121997937233,
+    "invalid_combination_rate": 0.00023574480624723737
+  }
+}
