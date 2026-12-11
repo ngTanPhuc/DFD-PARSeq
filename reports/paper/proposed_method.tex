@@ -1,0 +1,207 @@
+% Proposed method: draft by member C, 11 Dec 2026, for member D to edit.
+% Use: \input{proposed_method} inside the LNCS document, with the main file in reports/paper/.
+% Needs amsmath, graphicx and, for \dj, \usepackage[T1]{fontenc}. Compiled on 11 Dec 2026
+% with the article class only, not with llncs.
+% Figure: reports/figures/architecture.pdf, built from architecture.tex in the same folder.
+%
+% Where each statement comes from:
+%   - the model:            src/dfstr/models/three_head.py, src/dfstr/labels/decomposition.py
+%   - the weight loading:   src/dfstr/models/pretrained.py
+%   - the syllable mask:    src/dfstr/models/syllable_mask.py, src/dfstr/labels/syllable.py
+%   - class and parameter counts: counted on freshly built models, 11 Dec 2026; the head sizes
+%     follow from 384 * outputs + outputs.
+% Not in this draft, on purpose: any accuracy or DER number (they belong to the results section,
+% see docs/C-three-head-analysis.md), and any claim that the method beats the baseline: on
+% validation it does not, except on rare and held-out combinations.
+% Citation key used: bautista2022parseq, defined in references.bib (which also has
+% nguyen2021vintext for the dataset).
+% Open points for the team are marked TODO.
+
+\section{Proposed Method}
+\label{sec:method}
+
+\subsection{Overview}
+
+PARSeq~\cite{bautista2022parseq} predicts one class per decoding position: a softmax over the
+end-of-sequence token and the character set. Our Vietnamese character set has 228 characters,
+and 133 of them are a letter that carries a vowel modifier, a tone mark, the stroke of
+\emph{\dj}, or two of these. A single softmax treats \emph{\'{a}} and \emph{\`{a}} as unrelated
+classes, so a rare character is learned from its own few examples only, although its letter,
+its modifier and its tone are each frequent.
+
+We keep PARSeq's encoder, decoder, permutation language modelling and decoding procedure, and
+replace only the output layer by three parallel classifiers: the base letter, the modifier and
+the tone (Fig.~\ref{fig:architecture}, Sect.~\ref{sec:heads}). Two optional extensions use the same factorization: the
+embedding of the previous characters (Sect.~\ref{sec:context}) and a decode-time check of
+syllable validity that needs no training (Sect.~\ref{sec:mask}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/architecture}
+\caption{The proposed model. PARSeq's encoder, decoder and decoding loop are unchanged; the
+single output layer is replaced by three heads whose log-probabilities are summed into one
+score for each valid class. The example shows one character read as a base letter, a modifier
+and a tone. The dashed blocks are the two optional extensions. The input is $32 \times 128$ or
+$64 \times 256$.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Factorizing a Character}
+\label{sec:decompose}
+
+Every character $c$ of the character set is mapped to a triple
+\begin{equation}
+  c \;\mapsto\; \bigl(b(c),\, m(c),\, t(c)\bigr),
+\end{equation}
+where $b(c)$ is the base letter, $m(c)$ one of five modifier classes (none, breve, circumflex,
+horn, stroke) and $t(c)$ one of six tone classes (none and the five tone marks). The triple is
+read from the canonical decomposition (Unicode NFD) of the character. The letter \emph{\dj} has
+no canonical decomposition, so it is mapped explicitly to the base \emph{d} with the modifier
+``stroke''. Upper and lower case are different base letters. Any other character (a digit, a
+punctuation mark, a letter whose marks are not in these two lists) is its own base with no
+modifier and no tone, so the mapping covers the whole character set and nothing is dropped.
+
+The mapping is injective on the character set: no two characters share a triple. The 228
+characters use 95 distinct base symbols. Table~\ref{tab:classes} compares the output spaces.
+
+\begin{table}[t]
+\centering
+\caption{Output classes per decoding position. [E] is the end-of-sequence token; the 96
+base classes are the 95 base symbols and [E].}
+\label{tab:classes}
+\begin{tabular}{lrl}
+\hline
+Output layer & Outputs & Classes \\
+\hline
+Single softmax (baseline) & 229 & [E], 228 characters \\
+Three heads (ours) & 107 & 96 base, 5 modifier, 6 tone \\
+\hline
+\end{tabular}
+\end{table}
+
+The three heads span $96 \times 5 \times 6 = 2880$ triples, of which only 229 are a class of
+the model. Sect.~\ref{sec:decode} explains how decoding stays inside these 229.
+
+\subsection{Three Parallel Heads}
+\label{sec:heads}
+
+Let $\mathbf{h}_i \in \mathbb{R}^{d}$ be the decoder output at position $i$ ($d = 384$). The
+baseline applies one linear layer with 229 outputs. We apply three linear layers to the same
+vector,
+\begin{equation}
+  \mathbf{z}^{b}_i = W_b \mathbf{h}_i + \mathbf{u}_b, \qquad
+  \mathbf{z}^{m}_i = W_m \mathbf{h}_i + \mathbf{u}_m, \qquad
+  \mathbf{z}^{t}_i = W_t \mathbf{h}_i + \mathbf{u}_t,
+\end{equation}
+with 96, 5 and 6 outputs, and a softmax over each: $p_b$, $p_m$ and $p_t$. The heads share
+everything below them and do not see each other's output.
+
+\paragraph{Training objective.}
+The target at each position is the triple of the reference character; the token [E] has the
+target (class [E], no modifier, no tone). The loss is the weighted sum of three cross-entropies,
+\begin{equation}
+  \mathcal{L} \;=\; \mathcal{L}_{b} + \lambda_m \mathcal{L}_{m} + \lambda_t \mathcal{L}_{t},
+  \label{eq:loss}
+\end{equation}
+computed over the same permutations of the decoding order as in PARSeq, with padding positions
+ignored. All experiments use $\lambda_m = \lambda_t = 1$; the weights were not tuned.
+
+\subsection{Decoding over Valid Characters}
+\label{sec:decode}
+
+Taking the arg max of each head separately could produce a triple that is not a character, for
+example the letter \emph{b} with a tone. Instead, the head returns one score for each of the
+229 classes of the baseline:
+\begin{equation}
+  s_i(c) \;=\; \log p_b\bigl(b(c) \mid \mathbf{h}_i\bigr)
+        + \log p_m\bigl(m(c) \mid \mathbf{h}_i\bigr)
+        + \log p_t\bigl(t(c) \mid \mathbf{h}_i\bigr),
+  \label{eq:joint}
+\end{equation}
+with $s_i(\mathrm{[E]})$ defined by the triple of [E]. The predicted class is
+$\arg\max_c s_i(c)$, the best \emph{valid} character under the product of the three
+distributions. In practice this is a lookup: the triples of the 229 classes are stored in a
+table and the three vectors of log-probabilities are indexed with it.
+
+Because the head keeps the output format of the baseline, the rest of PARSeq runs unchanged:
+autoregressive decoding feeds the arg max back as context, the refinement pass re-reads the
+whole word, and the tokenizer turns class indices into a string. The model therefore outputs an
+ordinary Unicode string, and the evaluation code never sees the heads.
+
+\subsection{Initialization and Size}
+\label{sec:init}
+
+The encoder and the decoder are initialized from the released PARSeq
+weights~\cite{bautista2022parseq}, which were trained with a 94-character set. The output layer
+and the embedding of the previous characters depend on the character set, so they are
+initialized randomly; this holds for the 228-character baseline as well, which is loaded by the
+same procedure. For the $64 \times 256$ input the position embeddings of the encoder are
+interpolated bicubically from the $8 \times 16$ patch grid to $16 \times 32$.
+
+The three heads are smaller than the layer they replace (Table~\ref{tab:params}); the
+difference is 0.2\,\% of the model.
+
+\begin{table}[t]
+\centering
+\caption{Number of parameters. The output layer has $384 \cdot K + K$ parameters for $K$
+outputs. ``Fact.\ context'' is the variant of Sect.~\ref{sec:context}.}
+\label{tab:params}
+\begin{tabular}{lrrr}
+\hline
+Model & Input & Output layer & Total \\
+\hline
+Single softmax & $32 \times 128$ & 88{,}165 & 23{,}935{,}717 \\
+Three heads & $32 \times 128$ & 41{,}195 & 23{,}888{,}747 \\
+Three heads, fact.\ context & $32 \times 128$ & 41{,}195 & 23{,}841{,}899 \\
+Single softmax & $64 \times 256$ & 88{,}165 & 24{,}083{,}173 \\
+Three heads & $64 \times 256$ & 41{,}195 & 24{,}036{,}203 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Factorized Context Embedding}
+\label{sec:context}
+
+In PARSeq the decoder reads the previous characters through one embedding vector per token. In
+this variant the embedding of a character is the sum of three vectors,
+\begin{equation}
+  \mathbf{e}(c) \;=\; \sqrt{d}\,\bigl(
+      \mathbf{E}_b[b(c)] + \mathbf{E}_m[m(c)] + \mathbf{E}_t[t(c)] \bigr),
+\end{equation}
+so two characters that share a letter, a modifier or a tone share that part of their context
+vector. The begin-of-sequence and padding tokens, which are read but never predicted, each get
+a base vector of their own with no modifier and no tone. Each table is initialized with
+$1/\sqrt{3}$ of the standard deviation PARSeq uses for its embedding, so that the sum has the
+variance of the embedding it replaces. The output side is unchanged from Sect.~\ref{sec:heads}.
+
+\subsection{Soft Syllable Mask at Decode Time}
+\label{sec:mask}
+
+A written Vietnamese syllable follows fixed rules: an onset from a closed list, a rime from a
+closed list, one tone mark at a position the rime determines, and only two of the tones when
+the syllable ends in \emph{c}, \emph{ch}, \emph{p} or \emph{t}. We encode these rules in a
+validator written from the orthography alone; it reads no dataset, so it is not a dictionary of
+training words. The validator judges only runs of letters that carry a Vietnamese mark and
+contain a vowel. Numbers, symbols and unaccented words, such as English words, are never
+called invalid, and both conventions of tone placement on \emph{oa}, \emph{oe} and \emph{uy}
+are accepted.
+
+The mask is applied to the final per-position log-probabilities of a trained model, after the
+refinement pass, and changes no weight. For each syllable $w$ of the prediction that the
+validator rejects:
+\begin{enumerate}
+  \item Every position keeps its base letter. The candidates at a position are the $k$ most
+        probable characters with that base letter ($k = 4$; fewer for a long syllable, so
+        that at most 4096 combinations are tried).
+  \item Among all combinations of candidates, the reading $w^{*}$ that the validator does not
+        reject and that has the highest sum of log-probabilities is found. If there is none,
+        the syllable is left as it is.
+  \item $w^{*}$ replaces $w$ only if $\log p(w) - \log p(w^{*}) < \alpha$, where $\log p$ is
+        the sum of the per-position log-probabilities over the syllable.
+\end{enumerate}
+The mask can therefore change diacritics and nothing else. The threshold $\alpha$ makes it
+soft: $\alpha = 0$ leaves the model unchanged and $\alpha = \infty$ takes the accepted
+reading whenever one exists. $\alpha$ is chosen on the validation set from $\{0, 1, 2, 4, 8, \infty\}$ as the value
+with the lowest mean DER whose mean word accuracy is not below that of $\alpha = 0$.
+% TODO (team): the value selected on validation is alpha = 4; state it here or in the
+% experimental setup, once the configuration is frozen.

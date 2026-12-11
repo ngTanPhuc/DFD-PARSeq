@@ -1,0 +1,944 @@
+{
+  "baseline": "E2",
+  "model": "E4",
+  "split": "validation",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "words": 7191,
+  "pairing": "seed by seed; counts under 'pooled' are summed over the seeds",
+  "sources": {
+    "E2": {
+      "42": {
+        "predictions": "E2_seed42_validation.csv",
+        "metrics": "E2_seed42_validation.json",
+        "checkpoint": "epoch=17-step=2412-val_accuracy=82.9231-val_NED=90.6116.ckpt"
+      },
+      "43": {
+        "predictions": "E2_seed43_validation.csv",
+        "metrics": "E2_seed43_validation.json",
+        "checkpoint": "epoch=15-step=2144-val_accuracy=83.2986-val_NED=90.8198.ckpt"
+      },
+      "44": {
+        "predictions": "E2_seed44_validation.csv",
+        "metrics": "E2_seed44_validation.json",
+        "checkpoint": "epoch=19-step=2680-val_accuracy=83.2290-val_NED=90.6756.ckpt"
+      }
+    },
+    "E4": {
+      "42": {
+        "predictions": "E4_seed42_validation.csv",
+        "metrics": "E4_seed42_validation.json",
+        "checkpoint": "epoch=17-step=2412-val_accuracy=82.9648-val_NED=90.5174.ckpt"
+      },
+      "43": {
+        "predictions": "E4_seed43_validation.csv",
+        "metrics": "E4_seed43_validation.json",
+        "checkpoint": "epoch=17-step=2412-val_accuracy=83.1456-val_NED=90.6730.ckpt"
+      },
+      "44": {
+        "predictions": "E4_seed44_validation.csv",
+        "metrics": "E4_seed44_validation.json",
+        "checkpoint": "epoch=17-step=2412-val_accuracy=83.2986-val_NED=90.7456.ckpt"
+      }
+    }
+  },
+  "stored_metrics_reproduced": true,
+  "per_seed": {
+    "42": {
+      "words": 7191,
+      "both_exact": 5817,
+      "only_baseline_exact": 147,
+      "only_model_exact": 148,
+      "neither_exact": 1079,
+      "neither_exact_same_prediction": 574,
+      "lost": {
+        "exact": 0,
+        "placement_only": 0,
+        "tone_missing": 15,
+        "tone_wrong": 23,
+        "tone_added": 13,
+        "modifier_wrong": 18,
+        "d_stroke": 4,
+        "combined": 6,
+        "base_error": 68
+      },
+      "gained": {
+        "exact": 0,
+        "placement_only": 0,
+        "tone_missing": 15,
+        "tone_wrong": 20,
+        "tone_added": 11,
+        "modifier_wrong": 18,
+        "d_stroke": 7,
+        "combined": 4,
+        "base_error": 73
+      },
+      "outcomes": {
+        "baseline": {
+          "exact": 5964,
+          "placement_only": 40,
+          "tone_missing": 72,
+          "tone_wrong": 107,
+          "tone_added": 93,
+          "modifier_wrong": 62,
+          "d_stroke": 20,
+          "combined": 59,
+          "base_error": 774
+        },
+        "model": {
+          "exact": 5965,
+          "placement_only": 43,
+          "tone_missing": 73,
+          "tone_wrong": 103,
+          "tone_added": 91,
+          "modifier_wrong": 64,
+          "d_stroke": 16,
+          "combined": 64,
+          "base_error": 772
+        }
+      },
+      "intersection_words": 6331
+    },
+    "43": {
+      "words": 7191,
+      "both_exact": 5850,
+      "only_baseline_exact": 138,
+      "only_model_exact": 129,
+      "neither_exact": 1074,
+      "neither_exact_same_prediction": 589,
+      "lost": {
+        "exact": 0,
+        "placement_only": 2,
+        "tone_missing": 13,
+        "tone_wrong": 26,
+        "tone_added": 11,
+        "modifier_wrong": 18,
+        "d_stroke": 2,
+        "combined": 5,
+        "base_error": 61
+      },
+      "gained": {
+        "exact": 0,
+        "placement_only": 0,
+        "tone_missing": 12,
+        "tone_wrong": 18,
+        "tone_added": 17,
+        "modifier_wrong": 22,
+        "d_stroke": 3,
+        "combined": 3,
+        "base_error": 54
+      },
+      "outcomes": {
+        "baseline": {
+          "exact": 5988,
+          "placement_only": 38,
+          "tone_missing": 70,
+          "tone_wrong": 107,
+          "tone_added": 90,
+          "modifier_wrong": 68,
+          "d_stroke": 18,
+          "combined": 54,
+          "base_error": 758
+        },
+        "model": {
+          "exact": 5979,
+          "placement_only": 41,
+          "tone_missing": 73,
+          "tone_wrong": 123,
+          "tone_added": 87,
+          "modifier_wrong": 63,
+          "d_stroke": 20,
+          "combined": 46,
+          "base_error": 759
+        }
+      },
+      "intersection_words": 6356
+    },
+    "44": {
+      "words": 7191,
+      "both_exact": 5828,
+      "only_baseline_exact": 157,
+      "only_model_exact": 163,
+      "neither_exact": 1043,
+      "neither_exact_same_prediction": 552,
+      "lost": {
+        "exact": 0,
+        "placement_only": 1,
+        "tone_missing": 20,
+        "tone_wrong": 21,
+        "tone_added": 17,
+        "modifier_wrong": 22,
+        "d_stroke": 9,
+        "combined": 1,
+        "base_error": 66
+      },
+      "gained": {
+        "exact": 0,
+        "placement_only": 0,
+        "tone_missing": 12,
+        "tone_wrong": 22,
+        "tone_added": 18,
+        "modifier_wrong": 26,
+        "d_stroke": 4,
+        "combined": 3,
+        "base_error": 78
+      },
+      "outcomes": {
+        "baseline": {
+          "exact": 5985,
+          "placement_only": 43,
+          "tone_missing": 68,
+          "tone_wrong": 111,
+          "tone_added": 82,
+          "modifier_wrong": 68,
+          "d_stroke": 14,
+          "combined": 50,
+          "base_error": 770
+        },
+        "model": {
+          "exact": 5991,
+          "placement_only": 41,
+          "tone_missing": 80,
+          "tone_wrong": 105,
+          "tone_added": 84,
+          "modifier_wrong": 62,
+          "d_stroke": 21,
+          "combined": 50,
+          "base_error": 757
+        }
+      },
+      "intersection_words": 6338
+    }
+  },
+  "pooled": {
+    "words": 21573,
+    "both_exact": 17495,
+    "only_baseline_exact": 442,
+    "only_model_exact": 440,
+    "neither_exact": 3196,
+    "neither_exact_same_prediction": 1715,
+    "lost": {
+      "exact": 0,
+      "placement_only": 3,
+      "tone_missing": 48,
+      "tone_wrong": 70,
+      "tone_added": 41,
+      "modifier_wrong": 58,
+      "d_stroke": 15,
+      "combined": 12,
+      "base_error": 195
+    },
+    "gained": {
+      "exact": 0,
+      "placement_only": 0,
+      "tone_missing": 39,
+      "tone_wrong": 60,
+      "tone_added": 46,
+      "modifier_wrong": 66,
+      "d_stroke": 14,
+      "combined": 10,
+      "base_error": 205
+    },
+    "outcomes": {
+      "baseline": {
+        "exact": 17937,
+        "placement_only": 121,
+        "tone_missing": 210,
+        "tone_wrong": 325,
+        "tone_added": 265,
+        "modifier_wrong": 198,
+        "d_stroke": 52,
+        "combined": 163,
+        "base_error": 2302
+      },
+      "model": {
+        "exact": 17935,
+        "placement_only": 125,
+        "tone_missing": 226,
+        "tone_wrong": 331,
+        "tone_added": 262,
+        "modifier_wrong": 189,
+        "d_stroke": 57,
+        "combined": 160,
+        "base_error": 2288
+      }
+    },
+    "intersection_words": 19025
+  },
+  "stable": {
+    "words": 7191,
+    "baseline_seeds": 3,
+    "model_seeds": 3,
+    "lost_in_every_seed": 4,
+    "gained_in_every_seed": 3
+  },
+  "der_on_intersection": {
+    "baseline": {
+      "values": [
+        0.06239140736060654,
+        0.06151667715544368,
+        0.05932470810981382
+      ],
+      "mean": 0.06107759754195468,
+      "std": 0.0015797956367642593,
+      "n_used": 3
+    },
+    "model": {
+      "values": [
+        0.06254936029063339,
+        0.06135934550031466,
+        0.06058693594193752
+      ],
+      "mean": 0.06149854724429519,
+      "std": 0.0009885899934927607,
+      "n_used": 3
+    }
+  },
+  "groups": {
+    "word_type": {
+      "accented": {
+        "words": 4349,
+        "baseline": {
+          "word_accuracy": {
+            "values": [
+              0.8300758795125316,
+              0.8360542653483559,
+              0.8346746378477811
+            ],
+            "mean": 0.8336015942362228,
+            "std": 0.0031303100876312,
+            "n_used": 3
+          },
+          "base_accuracy": {
+            "values": [
+              0.9211312945504714,
+              0.9245803633019085,
+              0.9241204874683835
+            ],
+            "mean": 0.9232773817735878,
+            "std": 0.0018727357588519333,
+            "n_used": 3
+          },
+          "der": {
+            "values": [
+              0.08886669995007489,
+              0.08629694105943796,
+              0.08609106742970889
+            ],
+            "mean": 0.0870849028130739,
+            "std": 0.0015465111593270559,
+            "n_used": 3
+          },
+          "uder": {
+            "values": [
+              0.08185789836744078,
+              0.07978845711657852,
+              0.07955851919981605
+            ],
+            "mean": 0.08040162489461178,
+            "std": 0.0012663992980653245,
+            "n_used": 3
+          }
+        },
+        "model": {
+          "word_accuracy": {
+            "values": [
+              0.8321453207633939,
+              0.831685444929869,
+              0.8314555070131064
+            ],
+            "mean": 0.831762090902123,
+            "std": 0.00035123596956816255,
+            "n_used": 3
+          },
+          "base_accuracy": {
+            "values": [
+              0.9234306737180961,
+              0.9229707978845711,
+              0.9234306737180961
+            ],
+            "mean": 0.9232773817735878,
+            "std": 0.00026550943627941275,
+            "n_used": 3
+          },
+          "der": {
+            "values": [
+              0.08814741035856574,
+              0.08868958644743398,
+              0.08939243027888447
+            ],
+            "mean": 0.08874314236162806,
+            "std": 0.000624235394267646,
+            "n_used": 3
+          },
+          "uder": {
+            "values": [
+              0.08139802253391584,
+              0.08185789836744078,
+              0.08254771211772821
+            ],
+            "mean": 0.08193454433969495,
+            "std": 0.0005786644006492483,
+            "n_used": 3
+          }
+        }
+      },
+      "plain_letters": {
+        "words": 1949,
+        "baseline": {
+          "word_accuracy": {
+            "values": [
+              0.8163160595177014,
+              0.8168291431503335,
+              0.8183683940482298
+            ],
+            "mean": 0.8171711989054216,
+            "std": 0.0010680687529328328,
+            "n_used": 3
+          },
+          "base_accuracy": {
+            "values": [
+              0.8450487429451,
+              0.8460749102103643,
+              0.8419702411493073
+            ],
+            "mean": 0.8443646314349239,
+            "std": 0.0021361375058657275,
+            "n_used": 3
+          },
+          "der": {
+            "values": [
+              0.03400121432908318,
+              0.03456640388114009,
+              0.028031687995124923
+            ],
+            "mean": 0.03219976873511606,
+            "std": 0.0036207088530773074,
+            "n_used": 3
+          },
+          "uder": {
+            "values": [
+              0.028732683427398667,
+              0.029245767060030785,
+              0.023601847101077475
+            ],
+            "mean": 0.02719343252950231,
+            "std": 0.003120965895483951,
+            "n_used": 3
+          }
+        },
+        "model": {
+          "word_accuracy": {
+            "values": [
+              0.8111852231913802,
+              0.8224730631092868,
+              0.8265777321703438
+            ],
+            "mean": 0.8200786728236703,
+            "std": 0.007970706480404351,
+            "n_used": 3
+          },
+          "base_accuracy": {
+            "values": [
+              0.8399179066187789,
+              0.8501795792714213,
+              0.8471010774756286
+            ],
+            "mean": 0.8457328544552762,
+            "std": 0.005265881415543268,
+            "n_used": 3
+          },
+          "der": {
+            "values": [
+              0.03420891875381796,
+              0.032589016294508145,
+              0.024227740763173834
+            ],
+            "mean": 0.030341891937166646,
+            "std": 0.00535659914761668,
+            "n_used": 3
+          },
+          "uder": {
+            "values": [
+              0.028732683427398667,
+              0.027706516162134428,
+              0.02052334530528476
+            ],
+            "mean": 0.025654181631605953,
+            "std": 0.00447295940845631,
+            "n_used": 3
+          }
+        }
+      },
+      "other": {
+        "words": 893,
+        "baseline": {
+          "word_accuracy": {
+            "values": [
+              0.8544232922732363,
+              0.851063829787234,
+              0.851063829787234
+            ],
+            "mean": 0.8521836506159015,
+            "std": 0.0019395865706258622,
+            "n_used": 3
+          },
+          "base_accuracy": {
+            "values": [
+              0.8555431131019037,
+              0.8544232922732363,
+              0.8521836506159015
+            ],
+            "mean": 0.8540500186636805,
+            "std": 0.00171055457071883,
+            "n_used": 3
+          },
+          "der": {
+            "values": [
+              0.0013089005235602095,
+              0.003931847968545216,
+              0.001314060446780552
+            ],
+            "mean": 0.0021849363129619924,
+            "std": 0.0015128720717599684,
+            "n_used": 3
+          },
+          "uder": {
+            "values": [
+              0.0011198208286674132,
+              0.0033594624860022394,
+              0.0011198208286674132
+            ],
+            "mean": 0.001866368047779022,
+            "std": 0.0012930577137505615,
+            "n_used": 3
+          }
+        },
+        "model": {
+          "word_accuracy": {
+            "values": [
+              0.8566629339305711,
+              0.8499440089585666,
+              0.8555431131019037
+            ],
+            "mean": 0.8540500186636805,
+            "std": 0.003599720328851449,
+            "n_used": 3
+          },
+          "base_accuracy": {
+            "values": [
+              0.8577827547592385,
+              0.8521836506159015,
+              0.858902575587906
+            ],
+            "mean": 0.8562896603210153,
+            "std": 0.0035997203288513856,
+            "n_used": 3
+          },
+          "der": {
+            "values": [
+              0.0013054830287206266,
+              0.002628120893561104,
+              0.003911342894393742
+            ],
+            "mean": 0.0026149822722251574,
+            "std": 0.0013029796151166118,
+            "n_used": 3
+          },
+          "uder": {
+            "values": [
+              0.0011198208286674132,
+              0.0022396416573348264,
+              0.0033594624860022394
+            ],
+            "mean": 0.0022396416573348264,
+            "std": 0.0011198208286674132,
+            "n_used": 3
+          }
+        }
+      }
+    },
+    "rarity": {
+      "below_100": {
+        "words": 227,
+        "baseline": {
+          "word_accuracy": {
+            "values": [
+              0.6960352422907489,
+              0.7004405286343612,
+              0.6828193832599119
+            ],
+            "mean": 0.6930983847283406,
+            "std": 0.009170334799410285,
+            "n_used": 3
+          },
+          "base_accuracy": {
+            "values": [
+              0.8942731277533039,
+              0.8854625550660793,
+              0.9030837004405287
+            ],
+            "mean": 0.8942731277533039,
+            "std": 0.008810572687224683,
+            "n_used": 3
+          },
+          "der": {
+            "values": [
+              0.16748768472906403,
+              0.14427860696517414,
+              0.18048780487804877
+            ],
+            "mean": 0.164084698857429,
+            "std": 0.018342893392410645,
+            "n_used": 3
+          },
+          "uder": {
+            "values": [
+              0.14977973568281938,
+              0.1277533039647577,
+              0.16299559471365638
+            ],
+            "mean": 0.14684287812041116,
+            "std": 0.017803752794393744,
+            "n_used": 3
+          }
+        },
+        "model": {
+          "word_accuracy": {
+            "values": [
+              0.6784140969162996,
+              0.6916299559471366,
+              0.7048458149779736
+            ],
+            "mean": 0.6916299559471366,
+            "std": 0.013215859030836996,
+            "n_used": 3
+          },
+          "base_accuracy": {
+            "values": [
+              0.8898678414096917,
+              0.9030837004405287,
+              0.9030837004405287
+            ],
+            "mean": 0.8986784140969163,
+            "std": 0.007630179769025886,
+            "n_used": 3
+          },
+          "der": {
+            "values": [
+              0.17326732673267325,
+              0.17073170731707318,
+              0.15609756097560976
+            ],
+            "mean": 0.16669886500845207,
+            "std": 0.009268121538519063,
+            "n_used": 3
+          },
+          "uder": {
+            "values": [
+              0.15418502202643172,
+              0.15418502202643172,
+              0.14096916299559473
+            ],
+            "mean": 0.14977973568281938,
+            "std": 0.007630179769025886,
+            "n_used": 3
+          }
+        }
+      },
+      "100_to_999": {
+        "words": 3260,
+        "baseline": {
+          "word_accuracy": {
+            "values": [
+              0.8315950920245399,
+              0.837116564417178,
+              0.8358895705521472
+            ],
+            "mean": 0.8348670756646217,
+            "std": 0.00289927339033905,
+            "n_used": 3
+          },
+          "base_accuracy": {
+            "values": [
+              0.9180981595092025,
+              0.9217791411042945,
+              0.9196319018404908
+            ],
+            "mean": 0.9198364008179959,
+            "std": 0.0018489919550127832,
+            "n_used": 3
+          },
+          "der": {
+            "values": [
+              0.09188105579685933,
+              0.0908485856905158,
+              0.08905937291527685
+            ],
+            "mean": 0.09059633813421733,
+            "std": 0.0014276537371848317,
+            "n_used": 3
+          },
+          "uder": {
+            "values": [
+              0.0843558282208589,
+              0.08374233128834356,
+              0.08190184049079755
+            ],
+            "mean": 0.08333333333333333,
+            "std": 0.0012770957051939469,
+            "n_used": 3
+          }
+        },
+        "model": {
+          "word_accuracy": {
+            "values": [
+              0.8337423312883435,
+              0.8315950920245399,
+              0.8315950920245399
+            ],
+            "mean": 0.8323108384458078,
+            "std": 0.0012397091669715818,
+            "n_used": 3
+          },
+          "base_accuracy": {
+            "values": [
+              0.9202453987730062,
+              0.9180981595092025,
+              0.9190184049079755
+            ],
+            "mean": 0.9191206543967281,
+            "std": 0.0010772652099031367,
+            "n_used": 3
+          },
+          "der": {
+            "values": [
+              0.092,
+              0.09188105579685933,
+              0.09345794392523364
+            ],
+            "mean": 0.09244633324069766,
+            "std": 0.0008780968418492997,
+            "n_used": 3
+          },
+          "uder": {
+            "values": [
+              0.08466257668711656,
+              0.0843558282208589,
+              0.08588957055214724
+            ],
+            "mean": 0.08496932515337423,
+            "std": 0.0008115801567682825,
+            "n_used": 3
+          }
+        }
+      },
+      "from_1000": {
+        "words": 862,
+        "baseline": {
+          "word_accuracy": {
+            "values": [
+              0.8596287703016241,
+              0.8677494199535963,
+              0.8700696055684455
+            ],
+            "mean": 0.865815931941222,
+            "std": 0.005482384717230431,
+            "n_used": 3
+          },
+          "base_accuracy": {
+            "values": [
+              0.9396751740139211,
+              0.9454756380510441,
+              0.9466357308584686
+            ],
+            "mean": 0.9439288476411446,
+            "std": 0.003729176628380876,
+            "n_used": 3
+          },
+          "der": {
+            "values": [
+              0.05802469135802469,
+              0.05521472392638037,
+              0.051470588235294115
+            ],
+            "mean": 0.05490333450656639,
+            "std": 0.0032881285656016753,
+            "n_used": 3
+          },
+          "uder": {
+            "values": [
+              0.054524361948955914,
+              0.052204176334106726,
+              0.048723897911832945
+            ],
+            "mean": 0.05181747873163186,
+            "std": 0.0029195028752013723,
+            "n_used": 3
+          }
+        },
+        "model": {
+          "word_accuracy": {
+            "values": [
+              0.8665893271461717,
+              0.8689095127610209,
+              0.8642691415313225
+            ],
+            "mean": 0.8665893271461717,
+            "std": 0.0023201856148492017,
+            "n_used": 3
+          },
+          "base_accuracy": {
+            "values": [
+              0.9443155452436195,
+              0.9466357308584686,
+              0.9454756380510441
+            ],
+            "mean": 0.9454756380510441,
+            "std": 0.001160092807424573,
+            "n_used": 3
+          },
+          "der": {
+            "values": [
+              0.052825552825552825,
+              0.056372549019607844,
+              0.05766871165644172
+            ],
+            "mean": 0.055622271167200796,
+            "std": 0.0025072364282539583,
+            "n_used": 3
+          },
+          "uder": {
+            "values": [
+              0.04988399071925754,
+              0.05336426914153132,
+              0.054524361948955914
+            ],
+            "mean": 0.05259087393658159,
+            "std": 0.0024149257534409893,
+            "n_used": 3
+          }
+        }
+      }
+    }
+  },
+  "rarity_rule": {
+    "bounds": [
+      100,
+      1000
+    ],
+    "what": "train occurrences of the word's rarest diacritic combination",
+    "train_words": 25722
+  },
+  "three_head_diagnostics": {
+    "E2": {
+      "positions": 33935,
+      "base_accuracy": {
+        "values": [
+          0.9541771032856933,
+          0.9549432739059968,
+          0.9540297627817887
+        ],
+        "mean": 0.9543833799911596,
+        "std": 0.0004904469420095054,
+        "n_used": 3
+      },
+      "modifier_accuracy": {
+        "values": [
+          0.990717548254015,
+          0.991041697362605,
+          0.9908943568587004
+        ],
+        "mean": 0.9908845341584401,
+        "std": 0.00016229764394534813,
+        "n_used": 3
+      },
+      "tone_accuracy": {
+        "values": [
+          0.9825548843377044,
+          0.9828200972447326,
+          0.9819949904228672
+        ],
+        "mean": 0.9824566573351015,
+        "std": 0.0004212323882401458,
+        "n_used": 3
+      },
+      "all_three_accuracy": {
+        "values": [
+          0.9365257109179314,
+          0.937262413437454,
+          0.9361720937085605
+        ],
+        "mean": 0.9366534060213153,
+        "std": 0.0005562632536621256,
+        "n_used": 3
+      },
+      "invalid_combination_rate": {
+        "values": [
+          0.0002062767054663327,
+          0.0004125534109326654,
+          0.000530425814056284
+        ],
+        "mean": 0.00038308531015176074,
+        "std": 0.00016407144136820455,
+        "n_used": 3
+      }
+    },
+    "E4": {
+      "positions": 33935,
+      "base_accuracy": {
+        "values": [
+          0.9528215706497716,
+          0.9557389126270812,
+          0.953617209370856
+        ],
+        "mean": 0.9540592308825696,
+        "std": 0.0015080644269249226,
+        "n_used": 3
+      },
+      "modifier_accuracy": {
+        "values": [
+          0.9905407396493296,
+          0.991041697362605,
+          0.9913069102696331
+        ],
+        "mean": 0.9909631157605225,
+        "std": 0.00038908309651465307,
+        "n_used": 3
+      },
+      "tone_accuracy": {
+        "values": [
+          0.9819949904228672,
+          0.9818476499189627,
+          0.9824075438337999
+        ],
+        "mean": 0.9820833947252099,
+        "std": 0.0002902271342801549,
+        "n_used": 3
+      },
+      "all_three_accuracy": {
+        "values": [
+          0.9341093266538971,
+          0.9374392220421394,
+          0.9356711359952851
+        ],
+        "mean": 0.9357398948971072,
+        "std": 0.0016660122040651677,
+        "n_used": 3
+      },
+      "invalid_combination_rate": {
+        "values": [
+          0.000265212907028142,
+          0.0002946810078090467,
+          0.00032414910858995135
+        ],
+        "mean": 0.0002946810078090467,
+        "std": 2.9468100780904668e-05,
+        "n_used": 3
+      }
+    }
+  }
+}

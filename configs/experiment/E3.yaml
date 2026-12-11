@@ -1,0 +1,25 @@
+# E2 at 64x256. Batch 64 with three accumulated batches: 192 ran out of memory on a T4 at this size.
+# The values of this experiment's Kaggle notebook (notebooks/). Fields: src/dfstr/experiments/config.py.
+# seeds: the notebook's default is [42] per session; the Kaggle run of 10 Dec 2026 covered 42, 43, 44.
+experiment: E3
+head: three
+img_size: [64, 256]
+seeds: [42, 43, 44]
+factorized_context: false
+split_sequence: false
+source_experiment: null
+syllable_mask_alphas: null
+mask_top_k: 4
+dictionary_betas: null
+dictionary_min_count: 1
+holdout_below: null
+pretrained_init: parseq
+max_epochs: 20
+batch_size: 64
+accumulate_grad_batches: 3
+lr: null
+lambda_modifier: 1.0
+lambda_tone: 1.0
+max_label_length: 25
+num_workers: 4
+augment: true
