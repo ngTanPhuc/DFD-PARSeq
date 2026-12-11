@@ -1,0 +1,24 @@
+# E2 with the previous-token embedding factorized into base + modifier + tone.
+# The values of this experiment's Kaggle notebook (notebooks/). Fields: src/dfstr/experiments/config.py.
+experiment: E4
+head: three
+img_size: [32, 128]
+seeds: [42, 43, 44]
+factorized_context: true
+split_sequence: false
+source_experiment: null
+syllable_mask_alphas: null
+mask_top_k: 4
+dictionary_betas: null
+dictionary_min_count: 1
+holdout_below: null
+pretrained_init: parseq
+max_epochs: 20
+batch_size: 192
+accumulate_grad_batches: 1
+lr: null
+lambda_modifier: 1.0
+lambda_tone: 1.0
+max_label_length: 25
+num_workers: 4
+augment: true

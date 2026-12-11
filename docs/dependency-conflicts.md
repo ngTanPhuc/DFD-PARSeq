@@ -135,3 +135,35 @@ uv run ruff check . đều pass sạch.
 Trạng thái: ĐÃ GIẢI QUYẾT. Không cần sửa pyproject.toml.
 
 Người ghi: Tri (role B), 11/11/2026
+
+## 2026-12-10 — imgaug: không có trong pyproject.toml và không chạy với NumPy 2
+
+**Bối cảnh:** `scripts/train.py` (vòng train đưa từ notebook Kaggle về repo)
+dùng RandAugment của PARSeq khi `augment: true`.
+
+**Xung đột:**
+1. `strhub/data/augment.py` import `imgaug`. Gói này không có trong
+   `pyproject.toml`, nên môi trường sau `uv sync` không có nó. Đánh giá
+   (`scripts/evaluate.py`) không cần imgaug; chỉ train có augmentation mới cần.
+2. `imgaug` 0.4.0 đọc `np.sctypes`, thuộc tính đã bị bỏ từ NumPy 2.0, nên
+   `import imgaug` báo `AttributeError` với NumPy của repo.
+3. `imgaug` kéo theo `opencv-python`, cài đè lên `opencv-python-headless`
+   của repo. Đã gặp khi cài tay bằng `uv pip install imgaug`; phải chạy
+   `uv sync --reinstall-package opencv-python-headless` để khôi phục.
+
+**Cách xử lý đang dùng:**
+- Mục 2: gán lại `np.sctypes` trước khi import imgaug
+  (`patch_numpy_for_imgaug()` trong `src/dfstr/experiments/environment.py`).
+  Các notebook Kaggle đã dùng đúng cách này cho mọi lượt train. Bản vá chỉ
+  có trong tiến trình gán nó: worker của DataLoader thấy bản vá khi được
+  fork (Linux) và mất bản vá khi được spawn (Windows, macOS). Trên máy
+  spawn, `scripts/train.py` từ chối chạy với `num_workers > 0` thay vì để
+  worker lỗi giữa chừng; dùng `--set num_workers=0`.
+- Mục 1 và 3: chưa thêm imgaug vào `pyproject.toml`. Chạy tạm bằng lớp phủ
+  của uv, không sửa venv:
+  `uv run --no-sync --with imgaug python scripts/train.py ...`
+
+**Trạng thái:** CHƯA CHỐT. Việc thêm `imgaug` vào `pyproject.toml` (và xử
+lý `opencv-python` đi kèm) cần cả nhóm quyết định.
+
+**Người ghi:** role C, 10/12/2026
