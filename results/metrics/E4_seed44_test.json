@@ -1,0 +1,39 @@
+{
+  "experiment": "E4",
+  "seed": 44,
+  "split": "test",
+  "checkpoint": "epoch=17-step=2412-val_accuracy=83.2986-val_NED=90.7456.ckpt",
+  "checkpoint_kind": "best",
+  "torch_version": "2.15.0+cu132",
+  "device": "cuda",
+  "metrics": {
+    "words": 10065,
+    "base_correct_words": 9221,
+    "exact_words": 8709,
+    "diacritic_errors": 500,
+    "base_accuracy": 0.9161450571286637,
+    "der": 0.05422405379026136,
+    "uder": 0.04967709885742673,
+    "word_accuracy": 0.8652757078986587,
+    "one_minus_ned": 0.9383867296529621,
+    "modifier_accuracy": 0.983624335755341,
+    "tone_accuracy": 0.9601995445179482,
+    "error_categories": {
+      "tone_missing": 87,
+      "tone_wrong": 144,
+      "tone_added": 85,
+      "modifier_wrong": 100,
+      "d_stroke": 29,
+      "combined": 55
+    }
+  },
+  "three_head_diagnostics": {
+    "mode": "teacher-forced, canonical order",
+    "positions": 47234,
+    "base_accuracy": 0.972689164584833,
+    "modifier_accuracy": 0.994029724351103,
+    "tone_accuracy": 0.9892873777363763,
+    "all_three_accuracy": 0.9596265402040903,
+    "invalid_combination_rate": 0.00025405428293178643
+  }
+}

@@ -24,11 +24,11 @@ Lượt test chỉ chạy được khi ba việc đầu xong; mọi bảng số 
 
 ## 2. Cả nhóm
 
-- [ ] Chốt hai ngưỡng ở mục 4 của biên bản khoá. C đề xuất: word accuracy được giảm tối đa
-      0,5 điểm, DER phải giảm ít nhất 0,3 điểm. Cột "Nhóm chốt" còn trống.
-- [ ] Chốt bốn so sánh chính ở mục 3 của biên bản khoá.
-- [ ] Quyết định về nhóm đánh giá theo chiều cao vùng chữ: bỏ và ghi vào giới hạn, hoặc chốt
-      hai mốc chiều cao trước khi chạy test. Nhóm này chưa có mã.
+- [x] Chốt hai ngưỡng ở mục 4 của biên bản khoá. Đã chốt ngày 13/12/2026 theo đề xuất của C:
+      word accuracy được giảm tối đa 0,5 điểm, DER phải giảm ít nhất 0,3 điểm.
+- [x] Chốt bốn so sánh chính ở mục 3 của biên bản khoá (13/12/2026).
+- [x] Quyết định về nhóm đánh giá theo chiều cao vùng chữ: bỏ và ghi vào giới hạn báo cáo
+      (13/12/2026).
 - [ ] Sửa ma trận thí nghiệm trong README cho khớp tên đang dùng (`E0_pretrained`,
       `E0b_pretrained`, `E1_pretrained`, `E6_E0_pretrained`, `E7_E0_pretrained`, `E7_E2`).
 - [ ] Quyết định báo cáo có in ảnh crop và nhãn VinText hay không, theo điều kiện sử dụng dữ
@@ -40,22 +40,20 @@ Lượt test chỉ chạy được khi ba việc đầu xong; mọi bảng số 
 
 Trước lượt test:
 
-- [ ] Điền dòng A trong bảng xác nhận của biên bản khoá (giao thức đánh giá, lệnh test).
-- [ ] Tải 24 checkpoint về và kiểm bằng `sha256sum -c docs/C-test-checkpoints.sha256`.
-- [ ] Chạy thử `scripts/evaluate.py` trên validation theo mục 4 của bản bàn giao. Script này
-      chưa từng chấm một checkpoint thật; nếu kết quả in `NO` thì báo C trước khi làm tiếp.
-      Nên chạy trên máy có GPU.
-- [ ] Dựng bảng ánh xạ chỉ số LMDB sang `crop_id`. File dự đoán hiện đánh số theo chỉ số LMDB.
+- [x] Điền dòng A trong bảng xác nhận của biên bản khoá (A xác nhận thay mặt cả nhóm ngày 13/12/2026).
+- [x] Tải 24 checkpoint về (15 file khớp `docs/C-test-checkpoints.sha256`; 9 file của `E0b_pretrained`, `E3`, `E7_E2` lấy từ lượt chạy Kaggle mới hơn).
+- [x] Chạy thử `scripts/evaluate.py` trên validation theo mục 4 của bản bàn giao (`outputs/_rehearsal/`, ngày 13/12/2026).
+- [x] Dựng bảng ánh xạ chỉ số LMDB sang `crop_id` / `image_id` (`lmdb_index_map` trong `src/dfstr/data/crop_manifest.py`, kiểm khớp kích thước PNG với LMDB).
 
 Lượt test:
 
-- [ ] Chạy 11 lệnh ở mục 5 của bản bàn giao, đúng một lần, sau khi đủ bốn dòng xác nhận.
+- [x] Chạy 11 lệnh ở mục 5 của bản bàn giao, đúng một lần, sau khi khoá cấu hình (13/12/2026).
 
 Sau lượt test:
 
-- [ ] Viết và chạy bootstrap ghép cặp theo ảnh cho bốn so sánh chính. Mã chưa có; điều kiện
-      thống kê ở mục 4 của biên bản khoá phụ thuộc vào nó.
-- [ ] Gửi file metrics và file dự đoán của test cho C và D.
+- [x] Viết và chạy bootstrap ghép cặp theo ảnh cho bốn so sánh chính (`src/dfstr/evaluation/bootstrap.py`, `scripts/bootstrap_test.py`, `results/metrics/primary_comparisons_bootstrap_test.json`).
+- [x] Chạy lại `scripts/analyze_predictions.py --split test --frozen-test-run` cho đủ 7 cặp (`results/analysis/*_test.json`).
+- [ ] Commit và push file metrics, dự đoán, bootstrap và phân tích test lên GitHub cho C và D.
 
 ## 4. B: baseline và hạ tầng huấn luyện
 

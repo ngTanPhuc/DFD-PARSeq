@@ -1,0 +1,92 @@
+{
+  "parameters": {
+    "experiment": "E7_E2",
+    "head": "three",
+    "factorized_context": false,
+    "split_sequence": false,
+    "model_charset_size": 228,
+    "model_max_label_length": 25,
+    "source_run_dir": "outputs/E7/run_E2",
+    "source_experiment": null,
+    "syllable_mask_alphas": null,
+    "mask_top_k": 4,
+    "dictionary_betas": null,
+    "dictionary_min_count": 1,
+    "holdout_below": 100,
+    "img_size": [
+      32,
+      128
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "pretrained_init": "parseq",
+    "max_epochs": 20,
+    "batch_size": 192,
+    "accumulate_grad_batches": 1,
+    "lr": null,
+    "lambda_modifier": 1.0,
+    "lambda_tone": 1.0,
+    "max_label_length": 25,
+    "augment": true,
+    "num_workers": 4,
+    "resume_ckpt": null,
+    "smoke_test": false
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "torch": "2.15.0+cu132",
+    "torchvision": "0.29.2+cu132",
+    "pytorch_lightning": "2.6.6",
+    "timm": "1.0.31",
+    "numpy": "1.26.4",
+    "parseq_commit": "1902db043c029a7e03a3818c616c06600af574be",
+    "source_commit": "dcac2aaac9cb5fee78a99c5bc1420f5ea6e5654a",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "gpu_count": 1
+  },
+  "split": "test",
+  "samples": 10065,
+  "samples_in_store": 10065,
+  "train_samples": 25722,
+  "source": {
+    "experiment": "E7_E2",
+    "checkpoints": {
+      "42": "outputs/E7/run_E2/outputs/E7_E2_seed42/checkpoints/epoch=15-step=2080-val_accuracy=82.1722-val_NED=90.2924.ckpt",
+      "43": "outputs/E7/run_E2/outputs/E7_E2_seed43/checkpoints/epoch=14-step=1950-val_accuracy=82.4364-val_NED=90.5052.ckpt",
+      "44": "outputs/E7/run_E2/outputs/E7_E2_seed44/checkpoints/epoch=15-step=2080-val_accuracy=81.8940-val_NED=90.2570.ckpt"
+    },
+    "by": {
+      "42": "run_info.json",
+      "43": "run_info.json",
+      "44": "run_info.json"
+    }
+  },
+  "dictionary_forms": null,
+  "holdout_combinations": [
+    "ỵ",
+    "ẳ",
+    "ẽ",
+    "ẵ",
+    "ỡ",
+    "ỳ",
+    "è",
+    "ằ",
+    "ẫ",
+    "ẹ",
+    "õ",
+    "ỏ",
+    "ỷ",
+    "ũ",
+    "ỗ",
+    "ỹ",
+    "ặ",
+    "é",
+    "ù",
+    "ẻ"
+  ],
+  "seconds": 113.35976791381836
+}

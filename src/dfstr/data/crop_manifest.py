@@ -88,3 +88,24 @@ def read_manifest(path: Path) -> list[CropRecord]:
             )
             for row in reader
         ]
+
+
+def lmdb_index_map(
+    records: Iterable[CropRecord], split: str, *, expected_count: int | None = None
+) -> dict[int, CropRecord]:
+    # Input: manifest records, a split name, and an optional LMDB num-samples count to verify
+    # Output: 1-based LMDB index -> CropRecord in the exact (image_id, region_index) order written
+    #         by scripts/make_crops.py
+    # How: filter to the split, sort deterministically by (image_id, region_index), and assign
+    #      1-based indices matching PARSeq's LMDB keys
+    ordered = sorted(
+        (record for record in records if record.split == split),
+        key=lambda r: (r.image_id, r.region_index),
+    )
+    if not ordered:
+        raise ValueError(f"manifest has no records for split {split!r}")
+    if expected_count is not None and len(ordered) != expected_count:
+        raise ValueError(
+            f"split {split!r}: manifest has {len(ordered)} crops, expected {expected_count} in LMDB"
+        )
+    return {index: record for index, record in enumerate(ordered, start=1)}

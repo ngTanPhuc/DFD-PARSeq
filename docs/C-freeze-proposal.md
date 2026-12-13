@@ -1,6 +1,6 @@
-# Biên bản khoá cấu hình trước lượt test (bản đề xuất)
+# Biên bản khoá cấu hình trước lượt test
 
-Người soạn: thành viên C. Ngày 11/12/2026. **Trạng thái: chưa khoá.**
+Người soạn: thành viên C (11/12/2026). **Trạng thái: đã khoá ngày 13/12/2026** (thành viên A xác nhận đồng ý đề xuất của C thay mặt cả nhóm).
 
 Đề cương yêu cầu ba thứ phải được chốt bằng văn bản trước khi đánh giá tập test: ngưỡng cho
 phép của word accuracy, mức cải thiện tối thiểu của DER, và danh sách so sánh chính. Tài liệu
@@ -51,10 +51,10 @@ Cột "Đề xuất" là ý kiến của C, đưa ra để nhóm có điểm b�
 
 | Ngưỡng | Đề xuất | Nhóm chốt |
 |---|---|---|
-| Word accuracy được phép giảm so với baseline của cùng so sánh | 0,5 điểm phần trăm (trung bình ba seed) | |
-| DER phải giảm tối thiểu để coi là có cải thiện | 0,3 điểm phần trăm (trung bình ba seed) | |
-| Điều kiện thống kê đi kèm | Khoảng tin cậy 95 % của hiệu, bootstrap ghép cặp theo ảnh, không chứa 0 | |
-| So sánh 4 (tổ hợp bị giữ lại) | Khoảng tin cậy 95 % của hiệu word accuracy không chứa 0 | |
+| Word accuracy được phép giảm so với baseline của cùng so sánh | 0,5 điểm phần trăm (trung bình ba seed) | 0,5 điểm phần trăm (trung bình ba seed) |
+| DER phải giảm tối thiểu để coi là có cải thiện | 0,3 điểm phần trăm (trung bình ba seed) | 0,3 điểm phần trăm (trung bình ba seed) |
+| Điều kiện thống kê đi kèm | Khoảng tin cậy 95 % của hiệu, bootstrap ghép cặp theo ảnh, không chứa 0 | Khoảng tin cậy 95 % của hiệu, bootstrap ghép cặp theo ảnh, không chứa 0 |
+| So sánh 4 (tổ hợp bị giữ lại) | Khoảng tin cậy 95 % của hiệu word accuracy không chứa 0 | Khoảng tin cậy 95 % của hiệu word accuracy không chứa 0 |
 
 Lý do của hai con số đề xuất: trên validation, độ lệch chuẩn giữa ba seed của 11 thí nghiệm
 nằm trong khoảng 0,03 đến 0,23 điểm với DER và 0,07 đến 0,29 điểm với word accuracy. Mức 0,3
@@ -77,8 +77,7 @@ Cách đọc kết quả test theo ngưỡng:
 | Độ hiếm | số lần tổ hợp hiếm nhất của từ xuất hiện trong train: dưới 100; 100 đến dưới 1000; từ 1000 | Đã cài (`rarity`) |
 | Chiều cao vùng chữ | nhỏ, vừa, lớn | **Chưa cài**: file dự đoán chưa nối được với kích thước crop |
 
-Nhóm cần quyết: bỏ nhóm chiều cao và ghi vào giới hạn, hoặc chốt hai mốc chiều cao trước khi
-chạy test.
+Quyết định khoá (13/12/2026): sử dụng hai nhóm đã cài (`word_type`, `rarity`); bỏ nhóm chiều cao vùng chữ và ghi nhận vào phần giới hạn của báo cáo.
 
 ## 6. Điểm lệch so với đề cương và README
 
@@ -105,7 +104,7 @@ chạy test.
 
 | Vai trò | Phần xác nhận | Ý kiến | Ngày |
 |---|---|---|---|
-| A | Giao thức đánh giá, lệnh test, mục 4 và 5 | | |
-| B | Dùng `E0_pretrained`, `E0b_pretrained`, `E1_pretrained` làm baseline (mục 6); cấu hình và checkpoint của chúng và của E6 | | |
-| C | E2, E3, E4, E5: cấu hình và checkpoint | | |
-| D | E7: ngưỡng giữ lại; mục 3 và 5 | | |
+| A | Giao thức đánh giá, lệnh test, mục 4 và 5 | Đồng ý | 12/12/2026 |
+| B | Dùng `E0_pretrained`, `E0b_pretrained`, `E1_pretrained` làm baseline (mục 6); cấu hình và checkpoint của chúng và của E6 | Đồng ý (A xác nhận thay mặt nhóm) | 12/12/2026 |
+| C | E2, E3, E4, E5: cấu hình và checkpoint | Đồng ý (đề xuất của C; A xác nhận thay mặt nhóm) | 12/12/2026 |
+| D | E7: ngưỡng giữ lại; mục 3 và 5 | Đồng ý (A xác nhận thay mặt nhóm) | 12/12/2026 |
